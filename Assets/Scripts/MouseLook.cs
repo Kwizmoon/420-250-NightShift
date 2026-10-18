@@ -15,7 +15,7 @@ public class MouseLook : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
 
         float mouseX = Input.GetAxis("Mouse X") * Time.deltaTime * mouseSensitivity;
