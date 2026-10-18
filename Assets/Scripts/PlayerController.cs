@@ -24,6 +24,6 @@ public class PlayerController : MonoBehaviour
 
         Vector3 moveDirection = new Vector3(moveInput.x, 0f, moveInput.y);
 
-        transform.Translate(-moveDirection * Time.deltaTime * speed);
+        transform.Translate(moveDirection * Time.deltaTime * speed);
     }
 }
