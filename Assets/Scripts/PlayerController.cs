@@ -1,7 +1,12 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField]
+    private float speed = 10.0f;
+    public InputAction moveAction;
 
 
 
