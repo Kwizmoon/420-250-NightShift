@@ -18,8 +18,6 @@ public class DoorController : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         doorAudio = GetComponent<AudioSource>();
-
-
     }
 
     // Update is called once per frame
@@ -28,7 +26,8 @@ public class DoorController : MonoBehaviour
         AnimatorStateInfo etat = animator.GetCurrentAnimatorStateInfo(0);
         
         bool estClose = etat.IsName("Closed");
-        bool estOpen = etat.IsName("DoorOpen");    
+        bool estOpen = etat.IsName("DoorHandleOpen");
+        bool handleClosed = etat.IsName("DoorHandleClosed");
 
         if (playerInRange && Input.GetKeyDown(KeyCode.E))
         {
@@ -42,10 +41,12 @@ public class DoorController : MonoBehaviour
                 doorAudio.clip = doorClosed;
                 doorAudio.PlayDelayed(0.9f);
             }
-            else
+            else 
             {         
-                doorAudio.PlayOneShot(doorOpen, 1.0f);
+                doorAudio.PlayOneShot(doorOpen, 3.0f);
             }
+
+            
         }
         
     }
