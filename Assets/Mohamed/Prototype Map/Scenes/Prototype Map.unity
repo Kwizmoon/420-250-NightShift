@@ -178,13 +178,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 5252466500695916233, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 3360858267738154192, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 355231288}
-    - targetCorrespondingSourceObject: {fileID: 5252466500695916233, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 3360858267738154192, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1942778175}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4925473333809863238, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1885471366}
   m_SourcePrefab: {fileID: 100100000, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
 --- !u!1 &355231287
 GameObject:
@@ -210,18 +213,74 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 355231287}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.3, y: 0.2, z: 0.7}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.2, y: -0.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1885471365}
+  m_Father: {fileID: 1222060893}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &1885471365 stripped
+--- !u!4 &1222060893 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 5252466500695916233, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3360858267738154192, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
   m_PrefabInstance: {fileID: 84022601}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1885471359 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4925473333809863238, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
+  m_PrefabInstance: {fileID: 84022601}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1885471366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1885471359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a293e65d44f3b854f8a029ed0f3fc116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemEquip
+  inventory:
+  - {fileID: 7256983555148862086, guid: d4657ce5465e6f945bd69ab7d2249207, type: 3}
+  - {fileID: 7792206653151614102, guid: 0cd1cb1301f0666458e2c9e85eed8785, type: 3}
+  equipFlash:
+    m_Name: Equip Flash
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 40665fd2-3086-4e8a-81b3-ba689902494c
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: f9690d92-413c-4f7c-afc9-acde66261ed2
+      m_Path: <Keyboard>/1
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Equip Flash
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  equipWeapon:
+    m_Name: Equip Weapon
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: ea282ebd-3d3d-47f4-941f-b6844cc7de1b
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: e28734e0-73e9-41ad-b4e2-bf958bde038a
+      m_Path: <Keyboard>/2
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Equip Weapon
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
 --- !u!1 &1942778174
 GameObject:
   m_ObjectHideFlags: 0
@@ -246,12 +305,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1942778174}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.3, y: 0.2, z: 0.7}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.2, y: -0.1, z: 0.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1885471365}
+  m_Father: {fileID: 1222060893}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &8354416668599502667
 PrefabInstance:
