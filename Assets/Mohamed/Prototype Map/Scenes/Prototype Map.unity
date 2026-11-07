@@ -136,24 +136,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3086057f9faeb9d42867f5883fd923f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponAttack
-  attack:
-    m_Name: Attack
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 9d9bf715-4e5a-4800-87df-07db73465507
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: ec4f4048-9b9a-4267-9bdd-54155b08ccc2
-      m_Path: <Keyboard>/r
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Attack
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
 --- !u!1001 &751578695701597982
 PrefabInstance:
   m_ObjectHideFlags: 0

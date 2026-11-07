@@ -1,11 +1,9 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 public class WeaponAttack : MonoBehaviour
 {
-
-    [SerializeField] private InputAction attack;
-
     
     void Start()
     {
@@ -24,11 +22,11 @@ public class WeaponAttack : MonoBehaviour
     void TriggerWeaponAttack()
     {
 
-        // Trouve la Camera 
+        // 1. Trouve camera
         Camera playerCamera = GetComponentInChildren<Camera>();
         if (playerCamera == null)
         {
-          return;
+            return;
         }
 
         // 2. Trouve la main droite dans camera
@@ -43,13 +41,17 @@ public class WeaponAttack : MonoBehaviour
         {
             Transform equippedWeapon = rightHand.GetChild(0); // peut just avoir un enfant a la fois alors child 0 marche
 
-            // 4. Triggers the Animator on the weapon prefab
+            // 4. Triggers l'Animator 
             Animator weaponAnimator = equippedWeapon.GetComponent<Animator>();
             if (weaponAnimator != null)
             {
                 weaponAnimator.SetTrigger("Attack");
+                
+
             }
 
         }
     }
+
+
 }
