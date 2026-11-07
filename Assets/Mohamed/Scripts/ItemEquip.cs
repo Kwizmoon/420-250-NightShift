@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class ItemEquip : MonoBehaviour
 {
     [SerializeField] private GameObject[] inventory;
+
     private GameObject rightItem;
     private GameObject leftItem;
 
