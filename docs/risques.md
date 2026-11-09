@@ -119,7 +119,7 @@
 - **Catégorie :** Technique
 - **P =** 2 : Les objets physiques de la maison (BF-11 et BF-12) utilisent le moteur physique sans contraintes de trajectoire strictes et n'ont pas encore été testés en conditions réelles, donc la situation actuelle pourrait provoquer des comportements aberrants. · **I =** 3 : Les objets qui traversent les murs ou tombent de façon irréaliste brisent directement l'immersion d'un BF essentiel lié à l'ambiance paranormale et aux événements terrifiants.  · **Criticité :** 6 (élevée)
 - **Stratégie :** Réduire
-- **Mitigation :**  Planifier la finalisation du TP UML au plus tard le 20 novembre pour libérer entièrement la dernière semaine au projet Unity, validé lors du point d'équipe.
+- **Mitigation :**  Ajouter des collisions rigides et des limites de déplacement par scripts sur les objets dynamiques pour empêcher le clipping à travers les murs de la maison.
 - **Déclencheur :** Durant les tests. certains objets traversent un mur, tombent de manière irréaliste ou se déplacent dans des positions imprévisibles.
 - **Contigence :** Remplacer temporairement les interactions physiques problématiques par des animations de transition ou des déplacements prédéfinis.
 - **Responsable :** Markel
@@ -132,7 +132,7 @@
 - **Catégorie :** Technique
 - **P =** 2 : Le système de déplacement automatique d'objets et d'événements paranormaux (BF-11, BF-12 et BF-15) n'a jamais été développé auparavant par le responsable, donc la situation actuelle pourrait entraîner des difficultés techniques imprévues. · **I =** 2 : Cela pourrait retarder l'implémentation et faire perdre de 1 à 3 jours de travail sur des fonctionnalités importantes du jeu sans bloquer entièrement le projet. · **Criticité :** 4 (moyenne)
 - **Stratégie :** Réduire
-- **Mitigation :**  Planifier la finalisation du TP UML au plus tard le 20 novembre pour libérer entièrement la dernière semaine au projet Unity, validé lors du point d'équipe.
+- **Mitigation :** Réaliser un mini-prototype isolé de déplacement d'objet paranormal en amont du sprint pour valider la faisabilité technique avant l'intégration dans la scène principale.
 - **Déclencheur :** -
 - **Contigence :** -
 - **Responsable :** Markel
