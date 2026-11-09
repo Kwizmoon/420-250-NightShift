@@ -16,9 +16,9 @@
 - **P =** 2 : L'équipe développe en parallèle l'inventaire de stockage (BF-04) et les items de défense (BF-10), créant un risque de désaccord sur l'interface (signe présent). · **I =** 2 : Un jour de retravail sur le design de l'UI pour un BF Important. · **Criticité :** 4 (moyenne)
 - **Stratégie :** Réduire
 - **Mitigation :** Mettre en place un contrat d'interface (Inventory) unifié pour valider des wireframes de l'UI en commun avant le codage effectif.
-- **Déclencheur :** Désaccord persistant sur l'agencement visuel de l'inventaire et des items de défense lors de la revue de conception.
-- **Contigence :** Utiliser un affichage séparé en deux menus distincts si l'intégration conjointe prend trop de retard.
-- **Responsable :** Bao et Mohamed
+- **Déclencheur :** -
+- **Contigence :** -
+- **Responsable :** Bao
 - **Statut :** Ouvert
 
 ## R2 - Bug de collision et safe spots des cachettes
@@ -44,7 +44,7 @@
 - **Mitigation :** Le prototype de la poursuite du joueur (la grand-mère suit le joueur dans une scène de test) est commité sur une branche du dépôt au plus tard le 16 novembre. Le résultat du test est noté dans l’issue de R1.
 - **Déclencheur :** Dans le prototype, la grand-mère reste bloquée contre un mur ou un objet du décor pendant plus de 5 secondes alors que l’ennemi voit le joueur, ou le prototype ne fonctionne toujours pas le 16 novembre.
 - **Contigence :**  À la place, remplacer la poursuite libre par un déplacement de la grand-mère entre des points de passage fixes placés dans la maison( un gameObject qui est placé dans la cuisine, comme point de passage pour l'ennemi). On pourra garder cette nouvelle version si le prototype subit ces déclencheurs.
-- **Responsable :** Ezunu Kpalete
+- **Responsable :** Ezunu
 - **Statut :** En cours
 
 ## R4 - Conflits sur l'ennemie IA versus fin des tâches
@@ -57,7 +57,7 @@
 - **Mitigation :** Établir un horaire de suivi pour l'avancement du code de Bao Tran et faire des commits réguliers au fur et à mesure que les tâches sont faites.
 - **Déclencheur :** La poursuite ne se lance pas quand toutes les tâches sont finies, ou un bug bloque la connexion entre les deux scripts.
 - **Contigence :** Activer la poursuite avec un bouton de test pour pouvoir tester et régler le comportement de la grand-mère sans fixer le bug.
-- **Responsable :** Ezunu et Bao
+- **Responsable :** Ezunu
 - **Statut :** En cours
 
 ## R5 - Conflits sur les effets de sons
@@ -81,8 +81,8 @@
 - **P =** 2 : la distance de déclenchement n’est écrite nulle part et deux membres travaillent chacun de leur côté, donc la situation actuelle pourrait provoquer le problème. · **I =** 2 : de 1 à 3 jours perdus sur BF-22, un BF Important. BF-16 est Essentiel, mais il n’est pas retiré, seulement lié. · **Criticité :** 4 (moyenne)
 - **Stratégie :** Réduire
 - **Mitigation :**  La distance de déclenchement de la musique (par exemple 10 mètres) est écrite dans l’issue de BF-22, et le responsable de BF-16 confirme par un commentaire dans cette issue . Cela se vérifie en lisant l’issue : le commentaire est là ou il ne l’est pas.
-- **Déclencheur :** Le 13 novembre, le responsable de BF-16 n’a pas confirmé par un commentaire la distance de déclenchement dans l’issue de BF-22, ou, pendant un test, la musique change alors que la grand-mère est loin du joueur.
-- **Contigence :** Utiliser une distance par défaut de 10 mètres, écrite dans une variable modifiable dans l’Inspector d’Unity. Le jeu fonctionne avec cette valeur et l’équipe l’ajuste ensuite après les tests, sans attendre la confirmation.
+- **Déclencheur :** -
+- **Contigence :** -
 - **Responsable :** Naomi
 - **Statut :** Ouvert
 
@@ -94,7 +94,47 @@
 - **P =** 2 : Un manque de synchronisation est déjà survenu dans un projet précédent · **I =** 2 : Une redondance mineure sans impact lourd sur l'échéance. · **Criticité :** 4 (moyenne)
 - **Stratégie :** Réduire
 - **Mitigation :**  Une réunion de coordination est planifiée et la répartition exacte des tâches d'inventaire est formalisée.
-- **Déclencheur :** 
-- **Contigence :** 
+- **Déclencheur :** -
+- **Contigence :** -
 - **Responsable :** Mohamed
 - **Statut :** Ouvert
+
+## R8 - Conflit d'échéances entre le TP UML et le projet Unity
+
+- **Risque :** Parce que le TP UML (24 novembre) et le projet Unity (29 novembre) tombent la même semaine, il est possible que l'équipe surcharge son planning de fin de session et reporte le développement à la dernière minute, ce qui entraînerait un retard critique sur la livraison finale du jeu.
+- **BF touchés :** Tout le projet
+- **Catégorie :** Planification
+- **P =** 2 : Une mauvaise estimation des charges de fin de session est fréquente. · **I =** 3 : Une compromission des dates de remise affecte directement la note finale. · **Criticité :** 6 (élevée)
+- **Stratégie :** Réduire
+- **Mitigation :**  Planifier la finalisation du TP UML au plus tard le 20 novembre pour libérer entièrement la dernière semaine au projet Unity, validé lors du point d'équipe.
+- **Déclencheur :** Le travail sur le prototype Unity est mis en pause pendant plus de 3 jours consécutifs en raison de la charge du TP UML après le 20 novembre.
+- **Contigence :** Retirer les fonctionnalités optionnelles du jeu (BF Optionnels) pour se concentrer exclusivement sur les BF Essentiels et respecter la date limite.
+- **Responsable :** Mohamed
+- **Statut :** Ouvert
+
+## R9 - Comportement physique imprévisible des objets
+
+- **Risque :** Parce que le système de déplacement automatique et de chute d'objets (BF-11 et BF-12 de Markel) repose sur le comportement physique de moteur sans contraintes strictes, il est possible que les objets traversent les murs ou se retrouvent dans des positions non prévues ou irréalistes lors des tests, ce qui peut compromettre l'immersion d'un BF essentiel.
+- **BF touchés :** BF-11, BF-12
+- **Catégorie :** Technique
+- **P =** 2 · **I =** 3  · **Criticité :** 6 (élevée)
+- **Stratégie :** Réduire
+- **Mitigation :**  Planifier la finalisation du TP UML au plus tard le 20 novembre pour libérer entièrement la dernière semaine au projet Unity, validé lors du point d'équipe.
+- **Déclencheur :** Durant les tests. certains objets traversent un mur, tombent de manière irréaliste ou se déplacent dans des positions imprévisibles.
+- **Contigence :** Remplacer temporairement les interactions physiques problématiques par des animations de transition ou des déplacements prédéfinis.
+- **Responsable :** Markel
+- **Statut :** Ouvert
+
+## R10 - Manque d'expérience avec les systèmes d'événements paranormaux
+
+- **Risque :** Parce que les systèmes de déplacements d'objets et d'événements paranormaux (BF-11 et BF-15) n'ont jamais été développés auparavant par le responsable, il est possible que la complexité technique ralentisse l'implémentation, ce qui retarderait des fonctionnalités importantes du jeu.
+- **BF touchés :** BF-11, BF-12, BF-15
+- **Catégorie :** Technique
+- **P =** 2 · **I =** 2  · **Criticité :** 4 (moyenne)
+- **Stratégie :** Réduire
+- **Mitigation :**  Planifier la finalisation du TP UML au plus tard le 20 novembre pour libérer entièrement la dernière semaine au projet Unity, validé lors du point d'équipe.
+- **Déclencheur :** -
+- **Contigence :** -
+- **Responsable :** Markel
+- **Statut :** Ouvert
+
