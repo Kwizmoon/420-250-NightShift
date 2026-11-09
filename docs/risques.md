@@ -117,7 +117,7 @@
 - **Risque :** Parce que le système de déplacement automatique et de chute d'objets (BF-11 et BF-12 de Markel) repose sur le comportement physique de moteur sans contraintes strictes, il est possible que les objets traversent les murs ou se retrouvent dans des positions non prévues ou irréalistes lors des tests, ce qui peut compromettre l'immersion d'un BF essentiel.
 - **BF touchés :** BF-11, BF-12
 - **Catégorie :** Technique
-- **P =** 2 · **I =** 3  · **Criticité :** 6 (élevée)
+- **P =** 2 : Les objets physiques de la maison (BF-11 et BF-12) utilisent le moteur physique sans contraintes de trajectoire strictes et n'ont pas encore été testés en conditions réelles, donc la situation actuelle pourrait provoquer des comportements aberrants. · **I =** 3 : Les objets qui traversent les murs ou tombent de façon irréaliste brisent directement l'immersion d'un BF essentiel lié à l'ambiance paranormale et aux événements terrifiants.  · **Criticité :** 6 (élevée)
 - **Stratégie :** Réduire
 - **Mitigation :**  Planifier la finalisation du TP UML au plus tard le 20 novembre pour libérer entièrement la dernière semaine au projet Unity, validé lors du point d'équipe.
 - **Déclencheur :** Durant les tests. certains objets traversent un mur, tombent de manière irréaliste ou se déplacent dans des positions imprévisibles.
@@ -130,11 +130,64 @@
 - **Risque :** Parce que les systèmes de déplacements d'objets et d'événements paranormaux (BF-11 et BF-15) n'ont jamais été développés auparavant par le responsable, il est possible que la complexité technique ralentisse l'implémentation, ce qui retarderait des fonctionnalités importantes du jeu.
 - **BF touchés :** BF-11, BF-12, BF-15
 - **Catégorie :** Technique
-- **P =** 2 · **I =** 2  · **Criticité :** 4 (moyenne)
+- **P =** 2 : Le système de déplacement automatique d'objets et d'événements paranormaux (BF-11, BF-12 et BF-15) n'a jamais été développé auparavant par le responsable, donc la situation actuelle pourrait entraîner des difficultés techniques imprévues. · **I =** 2 : Cela pourrait retarder l'implémentation et faire perdre de 1 à 3 jours de travail sur des fonctionnalités importantes du jeu sans bloquer entièrement le projet. · **Criticité :** 4 (moyenne)
 - **Stratégie :** Réduire
 - **Mitigation :**  Planifier la finalisation du TP UML au plus tard le 20 novembre pour libérer entièrement la dernière semaine au projet Unity, validé lors du point d'équipe.
 - **Déclencheur :** -
 - **Contigence :** -
 - **Responsable :** Markel
 - **Statut :** Ouvert
+
+## R11 - Création des modèles 3D de l'ennemi
+
+- **Risque :** Parce que l'équipe ne possède pas les compétences en modélisation 3D avancée nécessaires pour concevoir et texturer le modèle de l'ennemi (la grand-mère), il est possible que la création interne de cet actif graphique prenne un retard considérable, ce qui entraînerait une perte de temps de développement sur la programmation des mécaniques de jeu.
+- **BF touchés :** Tout le projet
+- **Catégorie :** Technique
+- **P =** 2 : l'absence de compétences en modélisation 3D est un constat avéré dans l'équipe. · **I =** 2 : s'obstiner à modéliser en interne ferait perdre plusieurs jours de travail précieux.  · **Criticité :** 4 (moyenne)
+- **Stratégie :** Transférer
+- **Mitigation :**  Télécharger et intégrer un modèle 3D de personnage gratuit et prêt à l'emploi depuis l'Unity Asset Store ou autre site au lieu de le modéliser en interne.
+- **Déclencheur :** -
+- **Contigence :** -
+- **Responsable :** Ezunu
+- **Statut :** Ouvert
+
+## R12 - Suppression accidentelle lors de la fusion sur la scène partagée
+
+- **Risque :** Parce que plusieurs membres modifient en même temps des objets interactifs de la maison (BF-11, BF-17, BF-24) sans utiliser les prefabs ni faire de revue de code rigoureuse, il est possible qu'une erreur de manipulation lors d'un merge entraîne la suppression accidentelle des contributions d'un coéquipier, ce qui ferait perdre du temps de développement.
+- **BF touchés :** BF-11, BF-17, BF-24
+- **Catégorie :** Humain
+- **P =** 2 : L'équipe travaille en parallèle sur la même scène et l'utilsation des prefabs n'est pas encore systématique chez tous les membres (signe présent), ce qui peut provoquer une mauvaise manipulation humaine lors des fusions. · **I =** 2 : Cela entraînera la perte d'éléments configurés et 1 à 2 jours de retravail pour réintégrer les objets interactifs touchés(BF important) · **Criticité :** 4 (moyenne)
+- **Stratégie :** Réduire
+- **Mitigation :** Imposer l'utilisation de prefabs pour tous les objets interactifs et exiger qu'aucune Pull Request modifiant la scène principale ne soit fusionnée sans la validation préalable d'au moins un autre membre de l'équipe.
+- **Déclencheur :** -
+- **Contigence :** -
+- **Responsable :** Bao
+- **Statut :** Ouvert
+
+## R13 - Conflits de fusion dans le fichier de scène principal
+
+- **Risque :** Parce que plusieurs membres modifient simultanément le même fichier de scène Unity, il est possible qu'un conflit de fusion irréversible survienne lors du git merge, ce qui entraînerait la corruption du fichier de scène et la perte de plusieurs heures de travail.
+- **BF touchés :** Tout le projet
+- **Catégorie :** Technique
+- **P =** 3 : Des modifications concurrentes sur le même fichier de scène sont déjà présentes dans l'équipe · **I =** 2 : un conflit de scène peut corrompre le fichier et faire perdre du travail de développement. · **Criticité :** 4 (moyenne)
+- **Stratégie :** Réduire
+- **Mitigation :** Diviser le projet en créant des dossiers et des scènes distinctes pour chaque membre, afin que chacun développe ses fonctionnalités dans sa propre scène isolée et évite de modifier le même fichier de scène, validé au début du projet.
+- **Déclencheur :** Un conflit de fusion Git apparaît explicitement sur un fichier de scène .unity lors d'une tentative de git pull ou de fusion.
+- **Contigence :** Revenir au dernier commit de main où la scène s'ouvre sans erreur, puis réassembler proprement les scènes individuelles des membres dans une scène principale unique via des Prefabs.
+- **Responsable :** Mohamed
+- **Statut :** Survenue
+
+## R14 -  Absence de menu principal au démarrage
+
+- **Risque :** Parce que le développement de BF-18 (le menu du jeu) prend du retard, il est possible que le menu principal ne soit pas prêt à temps pour la livraison, ce qui entraînerait un démarrage direct du jeu sans interface de menu initiale.
+- **BF touchés :** BF-18
+- **Catégorie :** Planification
+- **P =** 1 : Des modifications concurrentes sur le même fichier de scène sont déjà présentes dans l'équipe · **I =** 1 : moins d'une journée perdue, aucun BF essentiel retiré et le jeu reste entièrement jouable. · **Criticité :** 1 (faible)
+- **Stratégie :** Accepter
+- **Mitigation :** -
+- **Déclencheur :** -
+- **Contigence :** -
+- **Responsable :** Ezunu
+- **Statut :** Fermée
+
 
