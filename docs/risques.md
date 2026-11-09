@@ -7,7 +7,23 @@
 
 | ID | Risque | Criticité | Responsable |
 |----|--------|-----------|-------------|
-| R2 | Bug de collision et safe spots des cachettes |-----------|-------------|
+| R13 | Conflits de fusion dans le fichier de scène principal | 6 (élevée) | Mohamed |
+| R15 | Perte de la traçabilité des commits individuels | 6 (élevée) | Bao |
+| R12 | Suppression accidentelle lors de la fusion sur la scène partagée | 6 (élevée) | Bao |
+| R8 | Conflit d'échéances entre le TP UML et le projet Unity | 6 (élevée) | Mohamed |
+| R4 | Conflits sur l'ennemie IA versus fin des tâches | 6 (élevée) | Ezunu |
+| R3 | Détection de vision de la grand-mère | 6 (élevée) | Ezunu |
+| R9 | Comportement physique imprévisible des objets | 6 (élevée) | Markel |
+| R2 | Bug de collision et safe spots des cachettes | 6 (élevée) | Bao |
+| R11 | Création des modèles 3D de l'ennemi | 4 (moyenne) | Ezunu |
+| R1 | Conflits de conception sur l'interface d'inventaire | 4 (moyenne) | Bao |
+| R7 | Duplication du système d'inventaire entre membres | 4 (moyenne) | Mohamed |
+| R10 | Manque d'expérience avec les systèmes d'événements paranormaux | 4 (moyenne) | Markel |
+| R6 | Conflits sur la distance de l'ennemie et l'adaption de la musique | 4 (moyenne) | Naomi |
+| R5 | Conflits sur les effets de sons | 4 (moyenne) | Naomi |
+| R14 | Absence de menu principal au démarrage | 1 (faible) | Ezunu |
+
+
 
 ## R1 - Conflits de conception sur l'interface d'inventaire
 
