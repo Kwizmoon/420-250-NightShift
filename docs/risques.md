@@ -7,7 +7,7 @@
 
 | ID | Risque | Criticité | Responsable |
 |----|--------|-----------|-------------|
-| R13 | Conflits de fusion dans le fichier de scène principal | 6 (élevée) | Mohamed |
+| R13 | Conflits de fusion dans le fichier de scène principal | 9 (élevée) | Mohamed |
 | R15 | Perte de la traçabilité des commits individuels | 6 (élevée) | Bao |
 | R12 | Suppression accidentelle lors de la fusion sur la scène partagée | 6 (élevée) | Bao |
 | R8 | Conflit d'échéances entre le TP UML et le projet Unity | 6 (élevée) | Mohamed |
@@ -186,7 +186,7 @@
 - **Risque :** Parce que plusieurs membres modifient simultanément le même fichier de scène Unity, il est possible qu'un conflit de fusion irréversible survienne lors du git merge, ce qui entraînerait la corruption du fichier de scène et la perte de plusieurs heures de travail.
 - **BF touchés :** Tout le projet
 - **Catégorie :** Technique
-- **P =** 3 : Des modifications concurrentes sur le même fichier de scène sont déjà présentes dans l'équipe · **I =** 3 : un conflit de scène peut corrompre le fichier et faire perdre du travail de développement. · **Criticité :** 6 (élevée)
+- **P =** 3 : Des modifications concurrentes sur le même fichier de scène sont déjà présentes dans l'équipe · **I =** 3 : un conflit de scène peut corrompre le fichier et faire perdre du travail de développement. · **Criticité :** 9 (élevée)
 - **Stratégie :** Réduire
 - **Mitigation :** Diviser le projet en créant des dossiers et des scènes distinctes pour chaque membre, afin que chacun développe ses fonctionnalités dans sa propre scène isolée et évite de modifier le même fichier de scène, validé au début du projet.
 - **Déclencheur :** Un conflit de fusion Git apparaît explicitement sur un fichier de scène .unity lors d'une tentative de git pull ou de fusion.
