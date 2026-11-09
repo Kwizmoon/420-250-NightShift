@@ -7,6 +7,7 @@
 
 | ID | Risque | Criticité | Responsable |
 |----|--------|-----------|-------------|
+| R2 | Bug de collision et safe spots des cachettes |-----------|-------------|
 
 ## R1 - Conflits de conception sur l'interface d'inventaire
 
@@ -159,8 +160,8 @@
 - **P =** 2 : L'équipe travaille en parallèle sur la même scène et l'utilsation des prefabs n'est pas encore systématique chez tous les membres (signe présent), ce qui peut provoquer une mauvaise manipulation humaine lors des fusions. · **I =** 2 : Cela entraînera la perte d'éléments configurés et 1 à 2 jours de retravail pour réintégrer les objets interactifs touchés(BF important) · **Criticité :** 4 (moyenne)
 - **Stratégie :** Réduire
 - **Mitigation :** Imposer l'utilisation de prefabs pour tous les objets interactifs et exiger qu'aucune Pull Request modifiant la scène principale ne soit fusionnée sans la validation préalable d'au moins un autre membre de l'équipe.
-- **Déclencheur :** -
-- **Contigence :** -
+- **Déclencheur :** Détection de modifications directes sur le fichier de scène .unity plutôt que sur des prefabs lors de l'ouverture d'une Pull Request.
+- **Contigence :** Récupérer la version précédente de la scène via l'historique Git et réappliquer manuellement les prefabs isolés des membres impactés.
 - **Responsable :** Bao
 - **Statut :** Ouvert
 
@@ -177,7 +178,7 @@
 - **Responsable :** Mohamed
 - **Statut :** Survenue
 
-## R14 -  Absence de menu principal au démarrage
+## R14 - Absence de menu principal au démarrage
 
 - **Risque :** Parce que le développement de BF-18 (le menu du jeu) prend du retard, il est possible que le menu principal ne soit pas prêt à temps pour la livraison, ce qui entraînerait un démarrage direct du jeu sans interface de menu initiale.
 - **BF touchés :** BF-18
@@ -189,5 +190,18 @@
 - **Contigence :** -
 - **Responsable :** Ezunu
 - **Statut :** Fermée
+
+## R15 -  Perte de la traçabilité des commits individuels
+
+- **Risque :** Parce que l'équipe risque d'utiliser l'option de fusion « Squash and merge » sur GitHub au lieu de conserver l'historique détaillé, il est possible que tous les commits individuels de chaque membre soient écrasés en un seul, ce qui entraînerait la perte des auteurs des commits et pénaliserait l'évaluation individuelle dans le cours.
+- **BF touchés :** Tout le projet
+- **Catégorie :** Technique
+- **P =** 2 : une mauvaise habitude de fusion sur GitHub peut survenir.  · **I =** 3 : le cours évalue les commits de chaque membre, ce qui compromet directement la notation si l'historique est écrasé. · **Criticité :** 6 (élevée)
+- **Stratégie :** Réduire
+- **Mitigation :** Exiger et vérifier l'utilisation exclusive de l'option « Create a merge commit » (et jamais Squash and merge) lors de la fusion des pull requests.
+- **Déclencheur :** Une pull request est fusionnée sur GitHub en utilisant par erreur « Squash and merge » ou « Rebase and merge ».
+- **Contigence :** Rappeler la règle stricte au réviseur et s'assurer que toutes les fusions ultérieures utilisent le commit de fusion classique pour préserver les auteurs des commits dans le dépôt.
+- **Responsable :** Bao
+- **Statut :** Ouvert
 
 
