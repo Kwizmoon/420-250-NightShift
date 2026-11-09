@@ -60,6 +60,15 @@
 - **Responsable :** Ezunu et Bao
 - **Statut :** En cours
 
-## R5 - 
+## R5 - Conflits sur les effets de sons
 
-
+- **Risque :** Parce que BF-25 (bruits de pas, grincements et murmures orientés en 3D) demande de placer les sons dans l’espace selon la position de la grand-mère, et qu’aucun membre de l’équipe n’a encore essayé le son 3D dans Unity, il est possible que le joueur n’arrive pas à repérer d’où vient la menace, ce qui retirerait l’intérêt de BF-25 dans le jeu.
+- **BF touchés :** BF-25
+- **Catégorie :** Technique
+- **P =** 2 : le son 3D n’a jamais été essayé dans l’équipe et aucun prototype n’existe encore, donc la situation actuelle pourrait provoquer le problème. · **I =** 2 : de 1 à 3 jours perdus sur un BF Important, aucun BF Essentiel touché. · **Criticité :** 6 (élevée)
+- **Stratégie :** Réduire
+- **Mitigation :** Un prototype où un objet qui se déplace joue un bruit de pas en 3D, dans une scène de test Unity, est commité sur une branche du dépôt au plus tard le 20 novembre. Le résultat du test est noté dans l’issue du registre.
+- **Déclencheur :** 
+- **Contigence :** 
+- **Responsable :** Naomi
+- **Statut :** Ouvert
