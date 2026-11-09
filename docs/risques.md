@@ -173,7 +173,7 @@
 - **Risque :** Parce que plusieurs membres modifient en même temps des objets interactifs de la maison (BF-11, BF-17, BF-24) sans utiliser les prefabs ni faire de revue de code rigoureuse, il est possible qu'une erreur de manipulation lors d'un merge entraîne la suppression accidentelle des contributions d'un coéquipier, ce qui ferait perdre du temps de développement.
 - **BF touchés :** BF-11, BF-17, BF-24
 - **Catégorie :** Humain
-- **P =** 2 : L'équipe travaille en parallèle sur la même scène et l'utilsation des prefabs n'est pas encore systématique chez tous les membres (signe présent), ce qui peut provoquer une mauvaise manipulation humaine lors des fusions. · **I =** 2 : Cela entraînera la perte d'éléments configurés et 1 à 2 jours de retravail pour réintégrer les objets interactifs touchés(BF important) · **Criticité :** 4 (moyenne)
+- **P =** 2 : L'équipe travaille en parallèle sur la même scène et l'utilsation des prefabs n'est pas encore systématique chez tous les membres (signe présent), ce qui peut provoquer une mauvaise manipulation humaine lors des fusions. · **I =** 3 : Cela entraînera la perte d'éléments configurés et 1-3 jours de retravail pour réintégrer les objets interactifs touchés(BF important) · **Criticité :** 6 (élevée)
 - **Stratégie :** Réduire
 - **Mitigation :** Imposer l'utilisation de prefabs pour tous les objets interactifs et exiger qu'aucune Pull Request modifiant la scène principale ne soit fusionnée sans la validation préalable d'au moins un autre membre de l'équipe.
 - **Déclencheur :** Détection de modifications directes sur le fichier de scène .unity plutôt que sur des prefabs lors de l'ouverture d'une Pull Request.
@@ -186,7 +186,7 @@
 - **Risque :** Parce que plusieurs membres modifient simultanément le même fichier de scène Unity, il est possible qu'un conflit de fusion irréversible survienne lors du git merge, ce qui entraînerait la corruption du fichier de scène et la perte de plusieurs heures de travail.
 - **BF touchés :** Tout le projet
 - **Catégorie :** Technique
-- **P =** 3 : Des modifications concurrentes sur le même fichier de scène sont déjà présentes dans l'équipe · **I =** 2 : un conflit de scène peut corrompre le fichier et faire perdre du travail de développement. · **Criticité :** 4 (moyenne)
+- **P =** 3 : Des modifications concurrentes sur le même fichier de scène sont déjà présentes dans l'équipe · **I =** 3 : un conflit de scène peut corrompre le fichier et faire perdre du travail de développement. · **Criticité :** 6 (élevée)
 - **Stratégie :** Réduire
 - **Mitigation :** Diviser le projet en créant des dossiers et des scènes distinctes pour chaque membre, afin que chacun développe ses fonctionnalités dans sa propre scène isolée et évite de modifier le même fichier de scène, validé au début du projet.
 - **Déclencheur :** Un conflit de fusion Git apparaît explicitement sur un fichier de scène .unity lors d'une tentative de git pull ou de fusion.
