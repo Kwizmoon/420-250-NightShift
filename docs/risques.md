@@ -81,8 +81,8 @@
 - **P =** 2 : la distance de déclenchement n’est écrite nulle part et deux membres travaillent chacun de leur côté, donc la situation actuelle pourrait provoquer le problème. · **I =** 2 : de 1 à 3 jours perdus sur BF-22, un BF Important. BF-16 est Essentiel, mais il n’est pas retiré, seulement lié. · **Criticité :** 4 (moyenne)
 - **Stratégie :** Réduire
 - **Mitigation :**  La distance de déclenchement de la musique (par exemple 10 mètres) est écrite dans l’issue de BF-22, et le responsable de BF-16 confirme par un commentaire dans cette issue . Cela se vérifie en lisant l’issue : le commentaire est là ou il ne l’est pas.
-- **Déclencheur :** 
-- **Contigence :** 
+- **Déclencheur :** Le 13 novembre, le responsable de BF-16 n’a pas confirmé par un commentaire la distance de déclenchement dans l’issue de BF-22, ou, pendant un test, la musique change alors que la grand-mère est loin du joueur.
+- **Contigence :** Utiliser une distance par défaut de 10 mètres, écrite dans une variable modifiable dans l’Inspector d’Unity. Le jeu fonctionne avec cette valeur et l’équipe l’ajuste ensuite après les tests, sans attendre la confirmation.
 - **Responsable :** Naomi
 - **Statut :** Ouvert
 
@@ -94,7 +94,7 @@
 - **P =** 2 : Un manque de synchronisation est déjà survenu dans un projet précédent · **I =** 2 : Une redondance mineure sans impact lourd sur l'échéance. · **Criticité :** 4 (moyenne)
 - **Stratégie :** Réduire
 - **Mitigation :**  Une réunion de coordination est planifiée et la répartition exacte des tâches d'inventaire est formalisée.
-- **Déclencheur :** Le 13 novembre, le responsable de BF-16 n’a pas confirmé par un commentaire la distance de déclenchement dans l’issue de BF-22, ou, pendant un test, la musique change alors que la grand-mère est loin du joueur.
-- **Contigence :** Utiliser une distance par défaut de 10 mètres, écrite dans une variable modifiable dans l’Inspector d’Unity. Le jeu fonctionne avec cette valeur et l’équipe l’ajuste ensuite après les tests, sans attendre la confirmation.
-- **Responsable :** Naomi
+- **Déclencheur :** 
+- **Contigence :** 
+- **Responsable :** Mohamed
 - **Statut :** Ouvert
