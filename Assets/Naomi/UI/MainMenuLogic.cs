@@ -7,11 +7,13 @@ public class MainMenuLogic : MonoBehaviour
     private GameObject mainMenu;
     private GameObject optionsMenu;
     private GameObject loading;
+
+    public AudioSource buttonSound;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         mainMenu = GameObject.Find("MainMenuCanvas");
-        optionsMenu = GameObject.Find("OptionsCanvas");
+        optionsMenu = GameObject.Find("OptionsMenuCanvas");
         loading = GameObject.Find("LoadingCanvas");
 
         mainMenu.GetComponent<Canvas>().enabled = true;
@@ -24,12 +26,16 @@ public class MainMenuLogic : MonoBehaviour
     public void StartButton()
     {
         loading.GetComponent<Canvas>().enabled = true;
+        mainMenu.GetComponent<Canvas>().enabled = false;
+        buttonSound.Play();
+
         SceneManager.LoadScene("SampleScene");
 
     }
 
     public void OptionsButton()
     {
+        buttonSound.Play();
         mainMenu.GetComponent<Canvas>().enabled = false;
         optionsMenu.GetComponent<Canvas>().enabled = true;
 
@@ -37,11 +43,13 @@ public class MainMenuLogic : MonoBehaviour
 
     public void QuitButton()
     {
+        buttonSound.Play();
         Application.Quit();
     }
 
     public void ReturnToMainMenuButton()
     {
+        buttonSound.Play();
         mainMenu.GetComponent<Canvas>().enabled = true;
         optionsMenu.GetComponent<Canvas>().enabled = false;
 
