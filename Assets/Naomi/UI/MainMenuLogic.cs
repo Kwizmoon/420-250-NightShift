@@ -45,6 +45,7 @@ public class MainMenuLogic : MonoBehaviour
     {
         buttonSound.Play();
         Application.Quit();
+        //Debug.Log("App has exited");
     }
 
     public void ReturnToMainMenuButton()

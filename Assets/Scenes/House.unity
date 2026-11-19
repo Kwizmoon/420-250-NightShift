@@ -759,7 +759,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1393784991}
         m_TargetAssemblyTypeName: MainMenuLogic, Assembly-CSharp
         m_MethodName: OptionsButton
         m_Mode: 1
@@ -2023,7 +2023,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1393784991}
         m_TargetAssemblyTypeName: MainMenuLogic, Assembly-CSharp
         m_MethodName: StartButton
         m_Mode: 1
@@ -4463,7 +4463,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1393784991}
         m_TargetAssemblyTypeName: MainMenuLogic, Assembly-CSharp
         m_MethodName: ReturnToMainMenuButton
         m_Mode: 1
@@ -5029,7 +5029,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1393784991}
         m_TargetAssemblyTypeName: MainMenuLogic, Assembly-CSharp
         m_MethodName: QuitButton
         m_Mode: 1
