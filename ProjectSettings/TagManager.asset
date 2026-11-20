@@ -9,10 +9,10 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - IgnoreNavMesh
   - Water
   - UI
-  - 
+  - Movable
   - 
   - 
   - 
