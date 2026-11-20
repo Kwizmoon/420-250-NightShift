@@ -25,9 +25,25 @@ public class FollowPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (player == null) return;
+        if (player == null || !agent.isOnNavMesh) return;
 
-        // Dis au NavMeshAgent de bouger vers le player
+        float distance = Vector3.Distance(transform.position, player.position);
+
+        if(distance <= stoppingDistance)
+        {
+            agent.isStopped = true;
+            agent.updateRotation = false;
+        }
+        else
+        {
+            agent.isStopped = false;
+            agent.updateRotation = true;
+
+            // Dis au NavMeshAgent de bouger vers le player
+            agent.SetDestination(player.position);
+        }
+
+        
         agent.SetDestination(player.position);
 
         // Mis à jour de la vitesse du animator pour que les animations match le mouvement
