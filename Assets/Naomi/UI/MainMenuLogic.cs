@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+
 public class MainMenuLogic : MonoBehaviour
 {
 
@@ -8,7 +9,9 @@ public class MainMenuLogic : MonoBehaviour
     private GameObject optionsMenu;
     private GameObject loading;
 
+    public AudioSource menuMusic;
     public AudioSource buttonSound;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -19,6 +22,8 @@ public class MainMenuLogic : MonoBehaviour
         mainMenu.GetComponent<Canvas>().enabled = true;
         optionsMenu.GetComponent<Canvas>().enabled = false;
         loading.GetComponent<Canvas>().enabled = false;
+
+        menuMusic.Play();
 
 
     }
