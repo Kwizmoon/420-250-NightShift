@@ -70,6 +70,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1747432463529687930, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 2f50f4cdbe7113a4cb3f86b23c4ce570, type: 3}
+    - target: {fileID: 1747432463529687930, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4925473333809863238, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
       propertyPath: m_Name
       value: Player Variant
