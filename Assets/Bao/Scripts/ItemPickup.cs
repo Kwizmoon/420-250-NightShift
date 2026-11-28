@@ -5,7 +5,7 @@ public class ItemPickup : MonoBehaviour
     [SerializeField] private string itemId = "Flashlight";
     [SerializeField] private string playerTag = "Player";
 
-    [SerializeField] private ItemEquip equipToEnable;
+    [SerializeField] private MonoBehaviour equipToEnable;
 
     private PlayerInventory playerInRange;
     
