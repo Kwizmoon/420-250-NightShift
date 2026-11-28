@@ -32,7 +32,6 @@ public class GrannyDialogue : MonoBehaviour
     private bool enCours = false;
     public bool EnCours => enCours;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         if(textDialogue == null)
@@ -47,7 +46,6 @@ public class GrannyDialogue : MonoBehaviour
         textDialogue.text = "";
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (!enCours) return;

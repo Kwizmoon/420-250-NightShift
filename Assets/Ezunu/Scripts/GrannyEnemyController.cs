@@ -3,24 +3,12 @@ using UnityEngine.Events;
 
 public enum GrannyState { Attente, Transformation, Poursuite, Attaque, Retour }
 
-/// <summary>
-/// Ennemi principal. Deux phases :
-///  1) Grand-mère humaine : reste dans sa chambre, inoffensive, regarde le joueur.
-///  2) Après la dernière tâche (BF-20) : elle se transforme en monstre, voit le joueur (BF-16),
-///     le poursuit dans un territoire élargi et déclenche le Game Over au contact (BF-19).
-///
-/// Hiérarchie attendue dans la scène :
-///   GrannyEnemyController (ce script + Rigidbody kinematic)
-///    ├─ Granny_Killer   (modèle humain, actif)
-///    └─ Granny_Monster  (modèle monstre, DÉSACTIVÉ au départ, avec un Collider "Is Trigger")
-/// (Code écrit avec l'aide de Claude, adapté par l'étudiante : voir autoévaluation.)
-/// </summary>
 public class GrannyEnemyController : MonoBehaviour
 {
     [Header("Références (à glisser dans l'Inspector)")]
     [SerializeField] private Transform joueur;
     [SerializeField] private GameManager gameManager;
-    [SerializeField] private Transform centreChambre;   // objet vide au milieu de la chambre
+    [SerializeField] private Transform centreChambre;   
 
     [Header("Formes")]
     [SerializeField] private GameObject modeHumain;
@@ -62,7 +50,6 @@ public class GrannyEnemyController : MonoBehaviour
 
     void Start()
     {
-        // Références obligatoires : message précis, puis on désactive le script
         if (joueur == null || gameManager == null)
         {
             Debug.LogError("GrannyEnemyController : joueur ou gameManager non assigné.", this);
@@ -75,7 +62,6 @@ public class GrannyEnemyController : MonoBehaviour
             enabled = false;
             return;
         }
-        // Le collider peut être sur la racine ou sur le modèle du monstre (enfant, même inactif)
         if (GetComponentInChildren<Collider>(true) == null)
         {
             Debug.LogError("GrannyEnemyController : il faut un Collider (Is Trigger) sur cet objet ou sur le modèle du monstre.", this);
@@ -92,7 +78,7 @@ public class GrannyEnemyController : MonoBehaviour
 
     void Update()
     {
-        if (GameRules.IsGameOver) return; // fin de partie : elle s'arrête
+        if (GameRules.IsGameOver) return; 
 
         if (!estActive)
         {
@@ -109,14 +95,12 @@ public class GrannyEnemyController : MonoBehaviour
         }
     }
 
-    // ---------- Collision (BF-19) ----------
 
     void OnTriggerEnter(Collider other)
     {
         VerifierContact(other);
     }
 
-    // Si le joueur était déjà dans la zone pendant la transformation, on le détecte quand elle se termine
     void OnTriggerStay(Collider other)
     {
         VerifierContact(other);
@@ -124,22 +108,18 @@ public class GrannyEnemyController : MonoBehaviour
 
     private void VerifierContact(Collider other)
     {
-        // Elle ne tue que sous forme de monstre, jamais pendant la transformation
         if (!estActive || etat == GrannyState.Transformation || etat == GrannyState.Attaque) return;
 
         if (other.CompareTag("Player"))
             Attaquer();
     }
 
-    // ---------- API publique (appelée par GameManager) ----------
 
-    /// <summary>BF-20 : appelée quand toutes les tâches sont terminées. Lance la transformation.</summary>
     public void Activer()
     {
         if (estActive) return;
         estActive = true;
 
-        // Échange des modèles : humain -> monstre (même position, ce sont des enfants du même objet)
         modeHumain.SetActive(false);
         modeMonstre.SetActive(true);
         animator = animatorMonstre;
@@ -156,7 +136,6 @@ public class GrannyEnemyController : MonoBehaviour
         surTransformation?.Invoke();
     }
 
-    /// <summary>Vrai si le joueur est dans le cône de vision ET sans mur entre eux.</summary>
     public bool PeutVoirJoueur()
     {
         Vector3 yeux = transform.position + Vector3.up * hauteurYeux;
@@ -166,14 +145,14 @@ public class GrannyEnemyController : MonoBehaviour
                                                   distanceVision, angleVision))
             return false;
 
-        // Mettre la grand-mère (et ses enfants) sur le layer "Ignore Raycast" pour qu'elle ne se bloque pas elle-même
+        
         if (Physics.Linecast(yeux, cible, out RaycastHit hit))
             return hit.transform == joueur || hit.transform.IsChildOf(joueur);
 
         return true;
     }
 
-    // ---------- Phase humaine ----------
+  
 
     private void RegarderJoueurSiProche()
     {
@@ -234,7 +213,7 @@ public class GrannyEnemyController : MonoBehaviour
         gameManager.GameOver();
     }
 
-    // ---------- Utilitaires ----------
+    
 
     private void ChangerEtat(GrannyState nouvelEtat)
     {
@@ -256,7 +235,7 @@ public class GrannyEnemyController : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, voulue, vitesse * Time.deltaTime);
     }
 
-    /// <summary>Tourne vers la cible et avance, sans jamais sortir de la laisse.</summary>
+    
     private void DeplacerVers(Vector3 cible)
     {
         TournerVers(cible, vitesseRotation);
@@ -277,7 +256,7 @@ public class GrannyEnemyController : MonoBehaviour
         return Vector3.Distance(a, b);
     }
 
-    // Visualisation dans l'éditeur : territoire (jaune), vision (rouge), regard humain (cyan)
+    
     void OnDrawGizmosSelected()
     {
         Vector3 centre = centreChambre != null ? centreChambre.position : transform.position;
