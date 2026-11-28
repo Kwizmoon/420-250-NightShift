@@ -12,6 +12,8 @@ public class DoorController : MonoBehaviour
     public AudioClip doorOpen;
     public AudioClip doorClosed;
 
+    public ParticleSystem dustEffect;
+
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,6 +36,10 @@ public class DoorController : MonoBehaviour
             isOpen = !isOpen;
             animator.SetBool("IsOpen", isOpen); // set l'animation à true
             
+            if(dustEffect != null)
+            {
+                dustEffect.Play();
+            }
             
             if (estOpen)
             {
