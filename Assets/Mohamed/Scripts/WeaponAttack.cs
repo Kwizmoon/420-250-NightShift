@@ -46,8 +46,13 @@ public class WeaponAttack : MonoBehaviour
             if (weaponAnimator != null)
             {
                 weaponAnimator.SetTrigger("Attack");
-                
 
+                // VFX Swing
+                HammerSwing hammerSwing = equippedWeapon.GetComponent<HammerSwing>();
+                if (hammerSwing != null)
+                {
+                    hammerSwing.PlayWhoosh();
+                }
             }
 
         }
