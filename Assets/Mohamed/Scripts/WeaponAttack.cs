@@ -4,18 +4,50 @@ using UnityEngine.InputSystem;
 
 public class WeaponAttack : MonoBehaviour
 {
-    
+
+    [SerializeField] private GameObject attackHintUI;
+    private bool hasAttackedWithHammer = false;
+
     void Start()
     {
-        
+        if (attackHintUI != null)
+        {
+            attackHintUI.SetActive(false);
+        }
+
     }
 
 
     void Update()
     {
+        UpdateAttackHint();
+
         if (Input.GetButtonDown("Fire1")) // Mouse Right Click
         {
             TriggerWeaponAttack();
+        }
+    }
+
+    void UpdateAttackHint()
+    {
+        if (attackHintUI == null || hasAttackedWithHammer)
+            return;
+
+        Camera playerCamera = GetComponentInChildren<Camera>();
+        if (playerCamera == null)
+        {
+            attackHintUI.SetActive(false);
+            return;
+        }
+
+        Transform rightHand = playerCamera.transform.Find("RightHand");
+        bool isHammerEquipped = rightHand != null
+            && rightHand.childCount > 0
+            && rightHand.GetChild(0).GetComponent<HammerSwing>() != null;
+
+        if (attackHintUI.activeSelf != isHammerEquipped)
+        {
+            attackHintUI.SetActive(isHammerEquipped);
         }
     }
 
@@ -52,6 +84,12 @@ public class WeaponAttack : MonoBehaviour
                 if (hammerSwing != null)
                 {
                     hammerSwing.PlayWhoosh();
+
+                    hasAttackedWithHammer = true;
+                    if (attackHintUI != null)
+                    {
+                        attackHintUI.SetActive(false);
+                    }
                 }
             }
 
