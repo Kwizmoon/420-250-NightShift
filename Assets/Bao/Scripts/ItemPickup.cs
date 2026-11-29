@@ -7,6 +7,8 @@ public class ItemPickup : MonoBehaviour
 
     [SerializeField] private MonoBehaviour equipToEnable;
 
+    [Header("Interface (optionnel)")]
+    [SerializeField] private GameObject promptToHide; // Text du canvas
     private PlayerInventory playerInRange;
     
 
@@ -21,6 +23,12 @@ public class ItemPickup : MonoBehaviour
                 {
                     equipToEnable.enabled = true; // ItemEquip se met à fonctionner
                 }
+
+                if(promptToHide != null)
+                {
+                    promptToHide.SetActive(false); // Prompt disparaît
+                }
+
                 gameObject.SetActive(false); // L'objet disparaît
                 Debug.Log("Ramassé : " + itemId);
             }
