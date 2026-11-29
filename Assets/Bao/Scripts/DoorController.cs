@@ -24,12 +24,19 @@ public class DoorController : MonoBehaviour
     [SerializeField] private bool startLocked = false;
     [SerializeField] private string requiredKey = "Key";
 
+    [Header("Interface")]
+    [SerializeField] private GameObject lockedPrompt;
+    [SerializeField] private float lockedPromptDuration;
+
+    private Coroutine hidePromptRoutine;
+
     public bool IsOpen => state.IsOpen;
     public bool IsLocked => state.IsLocked;
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
         animator = GetComponent<Animator>();
         if(doorAudio == null)
             doorAudio = GetComponent<AudioSource>();
@@ -37,6 +44,12 @@ public class DoorController : MonoBehaviour
         if (startLocked)
         {
             state.Lock();
+        }
+
+        // Cacher le prompt pour le verrouillage
+        if (lockedPrompt != null)
+        {
+            lockedPrompt.SetActive(false);
         }
     }
 
@@ -57,13 +70,14 @@ public class DoorController : MonoBehaviour
             bool hasKey = playerInventory != null && playerInventory.Inventory.Has(requiredKey);
             if (!hasKey)
             {
-                if(doorLocked != null)
-                {
+                if (doorLocked != null)
                     doorAudio.PlayOneShot(doorLocked);
 
-                }
+                ShowLockedPrompt();
+                return;
             }
             state.Unlock();
+            HideLockedPrompt();
         }
         Toggle();
     }
@@ -94,6 +108,34 @@ public class DoorController : MonoBehaviour
 
     }
 
+    private void ShowLockedPrompt()
+    {
+        if (lockedPrompt == null) return; // Si gameobject est null
+
+        lockedPrompt.SetActive(true);
+
+        if (hidePromptRoutine != null)
+            StopCoroutine(hidePromptRoutine);
+        hidePromptRoutine = StartCoroutine(HidePromptAfterDelay());
+    }
+
+    private System.Collections.IEnumerator HidePromptAfterDelay()
+    {
+        yield return new WaitForSeconds(lockedPromptDuration);
+        HideLockedPrompt();
+    }
+
+    private void HideLockedPrompt()
+    {
+        if (hidePromptRoutine != null) // Si coroutine is pas null
+        {
+            StopCoroutine(hidePromptRoutine); // Arrête le
+            hidePromptRoutine = null;
+        }
+        if (lockedPrompt != null)
+            lockedPrompt.SetActive(false);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -108,6 +150,8 @@ public class DoorController : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = false;
+            playerInventory = null;
+            HideLockedPrompt();
         }
     }
 }
