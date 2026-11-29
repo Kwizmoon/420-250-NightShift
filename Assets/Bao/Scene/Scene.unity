@@ -5584,8 +5584,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5836029, y: 1.2085886, z: 0.7455902}
-  m_Center: {x: 0.052591324, y: 0.73662996, z: -0.052452087}
+  m_Size: {x: 0.5836029, y: 1.1429677, z: 0.7455902}
+  m_Center: {x: 0.052591324, y: 0.7694404, z: -0.052452087}
 --- !u!64 &1433472944
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8121,6 +8121,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2936325625225387131, guid: f97c879d02ee30141bd92222c022694d, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3666378080892464940, guid: f97c879d02ee30141bd92222c022694d, type: 3}
       propertyPath: m_Name
       value: DoorHandle

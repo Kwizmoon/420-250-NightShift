@@ -51,8 +51,6 @@ public class DoorController : MonoBehaviour {
             state.Lock();
         }
 
-        
-
         if (obstacle != null)
             obstacle.enabled = !state.IsOpen;
 
@@ -106,9 +104,6 @@ public class DoorController : MonoBehaviour {
         }
     }
 
-    
-
-    
 
     private void OnTriggerEnter(Collider other)
     {
@@ -119,14 +114,7 @@ public class DoorController : MonoBehaviour {
     }
 
 
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player"))
-            playerInRange = false;
 
-        // playerInventory = null;
-
-    }
 }
 
     
