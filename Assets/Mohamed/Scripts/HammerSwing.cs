@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HammerSwing : MonoBehaviour
 {
-    [SerializeField] private ParticleSystem swingParticles;
+    public ParticleSystem swingParticles;
 
     private void Awake()
     {

@@ -1,100 +1,56 @@
 using UnityEngine;
-using UnityEngine.Audio;
-using UnityEngine.InputSystem;
 
-public class WeaponAttack : MonoBehaviour
-{
+public class WeaponAttack : MonoBehaviour {
+    public GameObject attackHintUI;
 
-    [SerializeField] private GameObject attackHintUI;
-    private bool hasAttackedWithHammer = false;
+    private readonly AttackHintState hint = new AttackHintState();
+    private Transform rightHand;
 
     void Start()
     {
-        if (attackHintUI != null)
-        {
-            attackHintUI.SetActive(false);
-        }
+        Camera cam = GetComponentInChildren<Camera>();
+        if (cam != null) rightHand = cam.transform.Find("RightHand");
 
+        if (attackHintUI != null) attackHintUI.SetActive(false);
     }
-
 
     void Update()
     {
         UpdateAttackHint();
 
-        if (Input.GetButtonDown("Fire1")) // Mouse Right Click
-        {
+        if (Input.GetButtonDown("Fire1")) // Clic gauche
             TriggerWeaponAttack();
-        }
     }
+
+    private Transform GetEquippedWeapon() =>
+        rightHand != null && rightHand.childCount > 0 ? rightHand.GetChild(0) : null;
 
     void UpdateAttackHint()
     {
-        if (attackHintUI == null || hasAttackedWithHammer)
-            return;
+        if (attackHintUI == null) return;
 
-        Camera playerCamera = GetComponentInChildren<Camera>();
-        if (playerCamera == null)
-        {
-            attackHintUI.SetActive(false);
-            return;
-        }
+        bool hammerEquipped = GetEquippedWeapon()?.GetComponent<HammerSwing>() != null;
+        bool show = hint.ShouldShow(hammerEquipped);
 
-        Transform rightHand = playerCamera.transform.Find("RightHand");
-        bool isHammerEquipped = rightHand != null
-            && rightHand.childCount > 0
-            && rightHand.GetChild(0).GetComponent<HammerSwing>() != null;
-
-        if (attackHintUI.activeSelf != isHammerEquipped)
-        {
-            attackHintUI.SetActive(isHammerEquipped);
-        }
+        if (attackHintUI.activeSelf != show)
+            attackHintUI.SetActive(show);
     }
 
     void TriggerWeaponAttack()
     {
+        Transform weapon = GetEquippedWeapon();
+        if (weapon == null) return;
 
-        // 1. Trouve camera
-        Camera playerCamera = GetComponentInChildren<Camera>();
-        if (playerCamera == null)
+        Animator animator = weapon.GetComponent<Animator>();
+        if (animator == null) return;
+
+        animator.SetTrigger("Attack");
+
+        HammerSwing hammer = weapon.GetComponent<HammerSwing>();
+        if (hammer != null)
         {
-            return;
-        }
-
-        // 2. Trouve la main droite dans camera
-        Transform rightHand = playerCamera.transform.Find("RightHand");
-        if (rightHand == null)
-        {
-            return;
-        }
-
-        // 3. Check si main droite a un child (weapon)
-        if (rightHand.childCount > 0)
-        {
-            Transform equippedWeapon = rightHand.GetChild(0); // peut just avoir un enfant a la fois alors child 0 marche
-
-            // 4. Triggers l'Animator 
-            Animator weaponAnimator = equippedWeapon.GetComponent<Animator>();
-            if (weaponAnimator != null)
-            {
-                weaponAnimator.SetTrigger("Attack");
-
-                // VFX Swing
-                HammerSwing hammerSwing = equippedWeapon.GetComponent<HammerSwing>();
-                if (hammerSwing != null)
-                {
-                    hammerSwing.PlayWhoosh();
-
-                    hasAttackedWithHammer = true;
-                    if (attackHintUI != null)
-                    {
-                        attackHintUI.SetActive(false);
-                    }
-                }
-            }
-
+            hammer.PlayWhoosh();
+            hint.RegisterHammerAttack();
         }
     }
-
-
 }

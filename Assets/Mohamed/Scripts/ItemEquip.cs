@@ -3,16 +3,16 @@ using UnityEngine.InputSystem;
 
 public class ItemEquip : MonoBehaviour
 {
-    [SerializeField] private GameObject[] inventory;
-
-    private GameObject rightItem;
-    private GameObject leftItem;
+    public GameObject[] inventory;
 
     private Transform leftHandPos;
     private Transform rightHandPos;
 
     public InputAction equipFlash;
     public InputAction equipWeapon;
+
+    private readonly HandSlot<GameObject> leftSlot = new HandSlot<GameObject>();
+    private readonly HandSlot<GameObject> rightSlot = new HandSlot<GameObject>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,44 +32,24 @@ public class ItemEquip : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (equipFlash.WasPressedThisFrame() )
-        {
-            if (leftItem != null)
-            {
-                // Detruit item dans la main gauche
-                foreach (Transform child in leftHandPos)
-                {
-                    Destroy(child.gameObject);
-                    leftItem = null;
-                }
-                return;
-            }
-            if (inventory.Length > 0 && leftItem != inventory[0] && leftHandPos != null)
-            {
-                Instantiate(inventory[0], leftHandPos);
-                leftItem = inventory[0];
-            }
-            
-        }
-        
-        if (equipWeapon.WasPressedThisFrame())
-        {
-            if (rightItem != null)
-            {
-                // Detruit item dans la main droite
-                foreach (Transform child in rightHandPos)
-                {
-                    Destroy(child.gameObject);
-                    rightItem = null;
-                }
-                return;
-            }
-            if (inventory.Length > 0 && rightItem != inventory[1] && rightHandPos != null)
-            {
-                Instantiate(inventory[1], rightHandPos);
-                rightItem = inventory[1];
-            }
+        if (equipFlash.WasPressedThisFrame()) ToggleItem(leftSlot, leftHandPos, 0);
+        if (equipWeapon.WasPressedThisFrame()) ToggleItem(rightSlot, rightHandPos, 1);
+    }
 
+    private void ToggleItem(HandSlot<GameObject> slot, Transform hand, int index)
+    {
+        if (hand == null) return;
+
+        GameObject item = index < inventory.Length ? inventory[index] : null;
+
+        switch (slot.Toggle(item))
+        {
+            case EquipResult.Equipped:
+                Instantiate(slot.Current, hand);
+                break;
+            case EquipResult.Unequipped:
+                foreach (Transform child in hand) Destroy(child.gameObject);
+                break;
         }
     }
 }
