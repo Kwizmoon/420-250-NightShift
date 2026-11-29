@@ -4,13 +4,19 @@ public class ItemPickup : MonoBehaviour
 {
     [SerializeField] private string itemId = "Flashlight";
     [SerializeField] private string playerTag = "Player";
+    private GameObject hammer;
 
     [SerializeField] private MonoBehaviour equipToEnable;
 
     [Header("Interface (optionnel)")]
     [SerializeField] private GameObject promptToHide; // Text du canvas
     private PlayerInventory playerInRange;
-    
+
+
+    private void Start()
+    {
+        hammer = GameObject.Find("Hammer");
+    }
 
     // Update is called once per frame
     void Update()
@@ -30,6 +36,7 @@ public class ItemPickup : MonoBehaviour
                 }
 
                 gameObject.SetActive(false); // L'objet disparaît
+                hammer.SetActive(false);
                 Debug.Log("Ramassé : " + itemId);
             }
         }
