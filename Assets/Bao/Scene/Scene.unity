@@ -4987,7 +4987,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.1
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 54b69353bfaac214d861f6e894c5ad5c, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 39753bd826975214f92e05abfb6e6b55, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &1405124066
 Transform:
@@ -5224,8 +5224,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 32
   m_CollisionDetection: 0
@@ -5284,8 +5284,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5836029, y: 1.8409243, z: 0.44389343}
-  m_Center: {x: 0.052591324, y: 0.42046213, z: -0.20330048}
+  m_Size: {x: 0.5836029, y: 1.3143096, z: 0.7455902}
+  m_Center: {x: 0.052591324, y: 0.68376946, z: -0.052452087}
 --- !u!64 &1433472944
 MeshCollider:
   m_ObjectHideFlags: 0

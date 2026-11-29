@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,6 +8,7 @@ public class DoorController : MonoBehaviour
     private Animator animator;
     // private bool isOpen = false;
     private bool playerInRange = false;
+    private PlayerInventory playerInventory;
 
     private DoorState state = new DoorState();
     public AudioSource doorAudio;
@@ -14,10 +16,16 @@ public class DoorController : MonoBehaviour
     public AudioClip doorOpen;
     public AudioClip doorClosed;
 
+    public AudioClip doorLocked;
+
     public ParticleSystem dustEffect;
 
-    public bool IsOpen => state.IsOpen;
+    [Header("Verrouillage")]
+    [SerializeField] private bool startLocked = false;
+    [SerializeField] private string requiredKey = "Key";
 
+    public bool IsOpen => state.IsOpen;
+    public bool IsLocked => state.IsLocked;
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,6 +33,11 @@ public class DoorController : MonoBehaviour
         animator = GetComponent<Animator>();
         if(doorAudio == null)
             doorAudio = GetComponent<AudioSource>();
+
+        if (startLocked)
+        {
+            state.Lock();
+        }
     }
 
     // Update is called once per frame
@@ -32,9 +45,27 @@ public class DoorController : MonoBehaviour
     {
         if(playerInRange && Input.GetKeyDown(KeyCode.E))
         {
-            Toggle();
+            TryOpen();
         }
         
+    }
+
+    public void TryOpen()
+    {
+        if (state.IsLocked)
+        {
+            bool hasKey = playerInventory != null && playerInventory.Inventory.Has(requiredKey);
+            if (!hasKey)
+            {
+                if(doorLocked != null)
+                {
+                    doorAudio.PlayOneShot(doorLocked);
+
+                }
+            }
+            state.Unlock();
+        }
+        Toggle();
     }
 
     public void Toggle()
@@ -68,6 +99,7 @@ public class DoorController : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = true;
+            playerInventory = other.GetComponentInParent<PlayerInventory>();
         }
     }
 
