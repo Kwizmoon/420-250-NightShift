@@ -4433,9 +4433,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 454805224}
     m_Modifications:
+    - target: {fileID: 114007147619901748, guid: f97c879d02ee30141bd92222c022694d, type: 3}
+      propertyPath: doorLocked
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 216576680020898680, guid: f97c879d02ee30141bd92222c022694d, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3666378080892464940, guid: f97c879d02ee30141bd92222c022694d, type: 3}
       propertyPath: m_Name
-      value: DoorHandle (3)
+      value: DoorHandle (4)
       objectReference: {fileID: 0}
     - target: {fileID: 5152009494639759980, guid: f97c879d02ee30141bd92222c022694d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8121,6 +8129,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 216576680020898680, guid: f97c879d02ee30141bd92222c022694d, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2936325625225387131, guid: f97c879d02ee30141bd92222c022694d, type: 3}
       propertyPath: m_IsTrigger
       value: 1
