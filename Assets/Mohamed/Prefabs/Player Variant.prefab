@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 7432619239058399846}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.3, y: -0.1, z: 0.4}
+  m_LocalPosition: {x: 0.3, y: -0.15, z: 0.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -88,7 +88,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5252466500695916233, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.42
+      value: 1.07
       objectReference: {fileID: 0}
     - target: {fileID: 5252466500695916233, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -139,6 +139,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4925473333809863238, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7645012645328513861}
+    - targetCorrespondingSourceObject: {fileID: 4925473333809863238, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3047992272903942837}
+    - targetCorrespondingSourceObject: {fileID: 4925473333809863238, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3100416419291013751}
   m_SourcePrefab: {fileID: 100100000, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
 --- !u!1 &964856334288542986 stripped
 GameObject:
@@ -196,6 +202,31 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
+--- !u!114 &3047992272903942837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964856334288542986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3086057f9faeb9d42867f5883fd923f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponAttack
+  attackHintUI: {fileID: 0}
+--- !u!114 &3100416419291013751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964856334288542986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 761bd20bf2f19f64c90432a6660a0779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Scripts::PlayerInventory
 --- !u!4 &7466188175050744732 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3360858267738154192, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
