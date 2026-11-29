@@ -16,10 +16,11 @@ public class GrannyEnemyController : MonoBehaviour
     [SerializeField] private Animator animatorHumain;
     [SerializeField] private Animator animatorMonstre;
     [SerializeField] private float dureeTransformation = 3f;
-    public UnityEvent surTransformation;                // pour lumières, sons, objets qui tombent...
+    [SerializeField] private ParticleSystem transformationEffect;
+    public UnityEvent surTransformation;                
 
     [Header("Phase humaine")]
-    [SerializeField] private float distanceRegard = 5f; // elle tourne vers le joueur s'il est proche
+    [SerializeField] private float distanceRegard = 5f; 
     [SerializeField] private float vitesseRegard = 1.5f;
 
     [Header("Phase humaine : vision et déplacement")]
@@ -114,9 +115,10 @@ public class GrannyEnemyController : MonoBehaviour
             Attaquer();
     }
 
-
+    [ContextMenu("Test Activer")] 
     public void Activer()
     {
+        Debug.Log("ACTIVER APPELE !");
         if (estActive) return;
         estActive = true;
 
@@ -133,6 +135,17 @@ public class GrannyEnemyController : MonoBehaviour
         etat = GrannyState.Transformation;
         minuteurTransformation = dureeTransformation;
         DeclencherAnimation("Scream_trig");
+
+        //effet 
+        if (transformationEffect != null)
+        {
+            transformationEffect.Play();
+        }
+        else
+        {
+            Debug.LogError("GrannyEnemyController : transformationEffect non assigné.", this);
+        }
+
         surTransformation?.Invoke();
     }
 
