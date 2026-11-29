@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public class WeaponAttack : MonoBehaviour {
-    [SerializeField] private GameObject attackHintUI;
+    public GameObject attackHintUI;
 
     private readonly AttackHintState hint = new AttackHintState();
     private Transform rightHand;

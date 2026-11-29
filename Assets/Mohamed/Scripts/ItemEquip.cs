@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class ItemEquip : MonoBehaviour
 {
-    [SerializeField] private GameObject[] inventory;
+    public GameObject[] inventory;
 
     private Transform leftHandPos;
     private Transform rightHandPos;

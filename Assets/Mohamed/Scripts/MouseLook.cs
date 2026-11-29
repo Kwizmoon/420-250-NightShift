@@ -4,8 +4,8 @@ using UnityEngine;
 public class MouseLook : MonoBehaviour
 {
 
-    [SerializeField] private float mouseSensitivity =1f;
-    [SerializeField] private Transform playerBody;
+    public float mouseSensitivity =1f;
+     public Transform playerBody;
     float xRotation = 0f;
 
 

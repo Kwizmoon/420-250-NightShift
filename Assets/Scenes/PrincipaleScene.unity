@@ -6837,8 +6837,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 964856334288542986, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
       propertyPath: m_Name
-      value: 'Player '
+      value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 964856334288542986, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525153702400803247, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
+      propertyPath: mouseSensitivity
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047992272903942837, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
+      propertyPath: attackHintUI
+      value: 
+      objectReference: {fileID: 1891491242}
     - target: {fileID: 4487710848148552088, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
       propertyPath: m_IsKinematic
       value: 0
@@ -82251,3 +82263,4 @@ SceneRoots:
   - {fileID: 685073159}
   - {fileID: 87348202}
   - {fileID: 1153118711}
+  - {fileID: 475751622}
