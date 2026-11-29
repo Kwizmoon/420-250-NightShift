@@ -373,6 +373,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 136865518}
+  - component: {fileID: 136865519}
   m_Layer: 0
   m_Name: DoorRoot
   m_TagString: Untagged
@@ -396,6 +397,26 @@ Transform:
   - {fileID: 1629818761}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &136865519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136865517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!64 &193280743
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -427,6 +448,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 196679441}
+  - component: {fileID: 196679442}
   m_Layer: 0
   m_Name: DoorRoot
   m_TagString: Untagged
@@ -450,6 +472,26 @@ Transform:
   - {fileID: 365736912}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &196679442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196679440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &197840617
 GameObject:
   m_ObjectHideFlags: 0
@@ -1765,7 +1807,7 @@ MonoBehaviour:
   itemId: Flashlight
   playerTag: Player
   equipToEnable: {fileID: 879887453}
-  promptToHide: {fileID: 0}
+  promptToHide: {fileID: 255567854}
 --- !u!65 &419668851
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1810,6 +1852,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 435271028}
+  - component: {fileID: 435271029}
   m_Layer: 0
   m_Name: DoorRoot
   m_TagString: Untagged
@@ -1833,6 +1876,26 @@ Transform:
   - {fileID: 1379765659}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &435271029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435271027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &454805223
 GameObject:
   m_ObjectHideFlags: 0
@@ -1842,6 +1905,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 454805224}
+  - component: {fileID: 454805225}
   m_Layer: 0
   m_Name: DoorRoot
   m_TagString: Untagged
@@ -1865,6 +1929,26 @@ Transform:
   - {fileID: 1313918148}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &454805225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454805223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!64 &455038613
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1980,7 +2064,7 @@ Transform:
   m_GameObject: {fileID: 493568665}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0062, y: 0, z: 0.00284}
+  m_LocalPosition: {x: 0.00581, y: -0, z: 0.00284}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2807,7 +2891,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3fd68194ea37d67488de5ed21f9d0ce3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -143.841
+      value: -143.811
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3fd68194ea37d67488de5ed21f9d0ce3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2887,7 +2971,7 @@ PrefabInstance:
       addedObject: {fileID: 1427642394}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3fd68194ea37d67488de5ed21f9d0ce3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1427642396}
+      addedObject: {fileID: 1427642399}
   m_SourcePrefab: {fileID: 100100000, guid: 3fd68194ea37d67488de5ed21f9d0ce3, type: 3}
 --- !u!64 &794391540
 MeshCollider:
@@ -4862,7 +4946,7 @@ MonoBehaviour:
   m_LayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_UseGeometry: 0
+  m_UseGeometry: 1
   m_DefaultArea: 0
   m_GenerateLinks: 0
   m_IgnoreNavMeshAgent: 1
@@ -4872,7 +4956,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.1
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: d4a349c2a9bcfec4abbea68cb46d5ad3, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 8aeffe2807bce954e9b7af42d3f90d80, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &1405124066
 Transform:
@@ -5109,11 +5193,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 32
-  m_CollisionDetection: 0
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 48
+  m_CollisionDetection: 1
 --- !u!114 &1427642393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5150,14 +5234,14 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!65 &1427642396
-BoxCollider:
+--- !u!136 &1427642399
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1427642387}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 6855fdbee2f4eff45b77bf8389dd7de7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -5168,9 +5252,11 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.5836029, y: 1.8409243, z: 0.44389343}
-  m_Center: {x: 0.052591324, y: 0.42046213, z: -0.20330048}
+  serializedVersion: 2
+  m_Radius: 0.3
+  m_Height: 1.3
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!64 &1433472944
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5627,6 +5713,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1563865518}
+  - component: {fileID: 1563865519}
   m_Layer: 0
   m_Name: DoorRoot
   m_TagString: Untagged
@@ -5650,6 +5737,26 @@ Transform:
   - {fileID: 1627064455}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &1563865519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563865517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!64 &1574335808
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5842,7 +5949,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 964856334288542986, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
       propertyPath: m_Name
-      value: Player Variant
+      value: 'Player '
       objectReference: {fileID: 0}
     - target: {fileID: 4487710848148552088, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
       propertyPath: m_IsKinematic
