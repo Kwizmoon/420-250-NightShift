@@ -4887,8 +4887,8 @@ MonoBehaviour:
   centreChambre: {fileID: 0}
   modeHumain: {fileID: 4576204414362062171}
   modeMonstre: {fileID: 9143079077926649487}
-  animatorHumain: {fileID: 5866666021909216657, guid: 213c5349e803850478b8b43f092937a8, type: 3}
-  animatorMonstre: {fileID: 5866666021909216657, guid: d4d8f2f6aa9678647b7e0bb67515aed6, type: 3}
+  animatorHumain: {fileID: 7073481366078066075}
+  animatorMonstre: {fileID: 2542635494161923663}
   dureeTransformation: 3
   transformationEffect: {fileID: 83586029514802011}
   surTransformation:
@@ -4976,9 +4976,13 @@ PrefabInstance:
       value: -1.067
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: d74a063230936de4fa518d441ea09440, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 6a2eb13799fd051478290125fe4116b1, type: 3}
+    - target: {fileID: 5866666021909216657, guid: d74a063230936de4fa518d441ea09440, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 467a3ae9869f94f4fbaa8ca5ddeb0259, type: 2}
+      objectReference: {fileID: 9100000, guid: d04fd555bbdf09840be40681329fb71f, type: 2}
     - target: {fileID: 5866666021909216657, guid: d74a063230936de4fa518d441ea09440, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
@@ -4996,6 +5000,11 @@ Transform:
 --- !u!1 &4576204414362062171 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d74a063230936de4fa518d441ea09440, type: 3}
+  m_PrefabInstance: {fileID: 3693119347111047178}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &7073481366078066075 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: d74a063230936de4fa518d441ea09440, type: 3}
   m_PrefabInstance: {fileID: 3693119347111047178}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8224650627084616670
@@ -5067,9 +5076,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: db335c0ca5f3c8d4bb9da29ccf3a1aca, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 6a2eb13799fd051478290125fe4116b1, type: 3}
+    - target: {fileID: 5866666021909216657, guid: db335c0ca5f3c8d4bb9da29ccf3a1aca, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 5d52f5f5c2c661d4b87af20076774a5e, type: 2}
+      objectReference: {fileID: 9100000, guid: 6cc7c607c46008446b4d21ec3823d896, type: 2}
     - target: {fileID: 5866666021909216657, guid: db335c0ca5f3c8d4bb9da29ccf3a1aca, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
@@ -5085,6 +5098,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2606226422219745027}
   m_SourcePrefab: {fileID: 100100000, guid: db335c0ca5f3c8d4bb9da29ccf3a1aca, type: 3}
+--- !u!95 &2542635494161923663 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: db335c0ca5f3c8d4bb9da29ccf3a1aca, type: 3}
+  m_PrefabInstance: {fileID: 8224650627084616670}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8478427990369231925 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: db335c0ca5f3c8d4bb9da29ccf3a1aca, type: 3}
