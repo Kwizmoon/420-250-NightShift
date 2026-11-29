@@ -5,14 +5,14 @@ public class ItemEquip : MonoBehaviour
 {
     [SerializeField] private GameObject[] inventory;
 
-    private GameObject rightItem;
-    private GameObject leftItem;
-
     private Transform leftHandPos;
     private Transform rightHandPos;
 
     public InputAction equipFlash;
     public InputAction equipWeapon;
+
+    private readonly HandSlot<GameObject> leftSlot = new HandSlot<GameObject>();
+    private readonly HandSlot<GameObject> rightSlot = new HandSlot<GameObject>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,28 +32,24 @@ public class ItemEquip : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (equipFlash.WasPressedThisFrame())
-            ToggleItem(ref leftItem, leftHandPos, 0);
-
-        if (equipWeapon.WasPressedThisFrame())
-            ToggleItem(ref rightItem, rightHandPos, 1);
+        if (equipFlash.WasPressedThisFrame()) ToggleItem(leftSlot, leftHandPos, 0);
+        if (equipWeapon.WasPressedThisFrame()) ToggleItem(rightSlot, rightHandPos, 1);
     }
 
-    private void ToggleItem(ref GameObject equipped, Transform hand, int index)
+    private void ToggleItem(HandSlot<GameObject> slot, Transform hand, int index)
     {
         if (hand == null) return;
 
-        if (equipped != null)
+        GameObject item = index < inventory.Length ? inventory[index] : null;
+
+        switch (slot.Toggle(item))
         {
-            foreach (Transform child in hand)
-                Destroy(child.gameObject);
-            equipped = null;          // hors de la boucle
-            return;
+            case EquipResult.Equipped:
+                Instantiate(slot.Current, hand);
+                break;
+            case EquipResult.Unequipped:
+                foreach (Transform child in hand) Destroy(child.gameObject);
+                break;
         }
-
-        if (index >= inventory.Length) return;   // protège inventory[1]
-
-        Instantiate(inventory[index], hand);
-        equipped = inventory[index];
     }
 }
