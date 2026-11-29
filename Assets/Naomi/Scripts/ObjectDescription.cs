@@ -20,14 +20,6 @@ public class ObjectDescription : MonoBehaviour
         panneau.SetActive(false);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (joueurDansZone && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            AfficherDescription();
-        }
-    }
 
     public void AfficherDescription()
     {
@@ -45,6 +37,7 @@ public class ObjectDescription : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             joueurDansZone = true;
+            AfficherDescription();
         }
     }
 

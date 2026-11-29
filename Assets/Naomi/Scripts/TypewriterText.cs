@@ -36,7 +36,7 @@ public class TypewriterText : MonoBehaviour
 
             if (lettre != ' ' && lettre != '\n')
             {
-                sonFrappe.Play();
+                sonFrappe.PlayOneShot(sonFrappe.clip);
             }
 
             yield return new WaitForSeconds(delaiParLettre);
