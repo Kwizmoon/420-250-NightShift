@@ -3,7 +3,7 @@ using UnityEngine;
 public class SwingAudio : MonoBehaviour
 {
     private AudioSource audioSource;
-    [SerializeField] private AudioClip attackAudio;
+    public AudioClip attackAudio;
 
     void Awake()
     {

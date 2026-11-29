@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
     public InputAction moveAction;
     public Vector2 moveInput;
     public InputAction running;
-    [SerializeField] private float speed = 2.5f;
+    public float speed = 2.5f;
 
     private AudioSource playerAudio;
     public AudioClip audioFootsteps;
