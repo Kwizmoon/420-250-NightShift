@@ -32,44 +32,28 @@ public class ItemEquip : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (equipFlash.WasPressedThisFrame() )
-        {
-            if (leftItem != null)
-            {
-                // Detruit item dans la main gauche
-                foreach (Transform child in leftHandPos)
-                {
-                    Destroy(child.gameObject);
-                    leftItem = null;
-                }
-                return;
-            }
-            if (inventory.Length > 0 && leftItem != inventory[0] && leftHandPos != null)
-            {
-                Instantiate(inventory[0], leftHandPos);
-                leftItem = inventory[0];
-            }
-            
-        }
-        
-        if (equipWeapon.WasPressedThisFrame())
-        {
-            if (rightItem != null)
-            {
-                // Detruit item dans la main droite
-                foreach (Transform child in rightHandPos)
-                {
-                    Destroy(child.gameObject);
-                    rightItem = null;
-                }
-                return;
-            }
-            if (inventory.Length > 0 && rightItem != inventory[1] && rightHandPos != null)
-            {
-                Instantiate(inventory[1], rightHandPos);
-                rightItem = inventory[1];
-            }
+        if (equipFlash.WasPressedThisFrame())
+            ToggleItem(ref leftItem, leftHandPos, 0);
 
+        if (equipWeapon.WasPressedThisFrame())
+            ToggleItem(ref rightItem, rightHandPos, 1);
+    }
+
+    private void ToggleItem(ref GameObject equipped, Transform hand, int index)
+    {
+        if (hand == null) return;
+
+        if (equipped != null)
+        {
+            foreach (Transform child in hand)
+                Destroy(child.gameObject);
+            equipped = null;          // hors de la boucle
+            return;
         }
+
+        if (index >= inventory.Length) return;   // protège inventory[1]
+
+        Instantiate(inventory[index], hand);
+        equipped = inventory[index];
     }
 }
