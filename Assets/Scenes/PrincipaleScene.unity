@@ -3816,19 +3816,6 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &879887452
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 879887443}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3086057f9faeb9d42867f5883fd923f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponAttack
-  attackHintUI: {fileID: 1891491242}
 --- !u!114 &879887453 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7645012645328513861, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
@@ -3840,18 +3827,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a293e65d44f3b854f8a029ed0f3fc116, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemEquip
---- !u!114 &879887459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 879887443}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 761bd20bf2f19f64c90432a6660a0779, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
 --- !u!64 &890091347
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4796,7 +4771,7 @@ PrefabInstance:
     - target: {fileID: 8616012219105282944, guid: d4657ce5465e6f945bd69ab7d2249207, type: 3}
       propertyPath: playerInventory
       value: 
-      objectReference: {fileID: 879887459}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6866,12 +6841,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 964856334288542986, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 879887451}
-    - targetCorrespondingSourceObject: {fileID: 964856334288542986, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 879887452}
-    - targetCorrespondingSourceObject: {fileID: 964856334288542986, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 879887459}
   m_SourcePrefab: {fileID: 100100000, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
 --- !u!64 &1641617539
 MeshCollider:
@@ -8419,7 +8388,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 9500000, guid: 7b3373950dc50ee4b94e5731f725de85, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

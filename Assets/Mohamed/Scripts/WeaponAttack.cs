@@ -36,15 +36,14 @@ public class WeaponAttack : MonoBehaviour {
             attackHintUI.SetActive(show);
     }
 
-    void TriggerWeaponAttack()
+    public void TriggerWeaponAttack()
     {
         Transform weapon = GetEquippedWeapon();
         if (weapon == null) return;
 
         Animator animator = weapon.GetComponent<Animator>();
-        if (animator == null) return;
-
-        animator.SetTrigger("Attack");
+        if (animator != null)
+            animator.SetTrigger("Attack");
 
         HammerSwing hammer = weapon.GetComponent<HammerSwing>();
         if (hammer != null)
