@@ -49,6 +49,7 @@ public class DoorStateTests
     {
         // Arrange
         var door = new DoorState();
+        door.Lock();
 
         // Act
         bool changed = door.Toggle();
