@@ -51,11 +51,25 @@ public class DoorStateTests
         var door = new DoorState();
 
         // Act
+        bool changed = door.Toggle();
+
+        // Assert
+        Assert.IsFalse(changed, "Une porte verrouillé ne change pas d'état.");
+        Assert.IsFalse(door.IsOpen, "Une porte verrouillée reste .");
+    }
+
+    [Test]
+    public void TestLockWhenDoorIsClosed()
+    {
+        // Arrange
+        var door = new DoorState();
+
+        // Act
         bool locked = door.Lock();
 
         // Assert
-        Assert.IsTrue(locked, "On peut verrouiller une porte.");
-        Assert.IsTrue(door.IsLocked, "La porte doit être verrouillé.");
+        Assert.IsTrue(locked, "On peut verrouiller une porte fermée.");
+        Assert.IsTrue(door.IsLocked, "La porte doit être verrouillée.");
     }
 
     [Test]
