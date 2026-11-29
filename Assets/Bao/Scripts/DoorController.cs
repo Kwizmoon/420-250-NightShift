@@ -22,16 +22,14 @@ public class DoorController : MonoBehaviour
 
     [Header("Verrouillage")]
     [SerializeField] private bool startLocked = false;
-    [SerializeField] private string requiredKey = "Key";
+    [SerializeField] private string requiredKeyId = "Key";
 
-    [Header("Interface")]
-    [SerializeField] private GameObject lockedPrompt;
-    [SerializeField] private float lockedPromptDuration;
-
-    private Coroutine hidePromptRoutine;
+  
 
     public bool IsOpen => state.IsOpen;
     public bool IsLocked => state.IsLocked;
+
+    public string RequiredKeyId => requiredKeyId;
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,11 +44,7 @@ public class DoorController : MonoBehaviour
             state.Lock();
         }
 
-        // Cacher le prompt pour le verrouillage
-        if (lockedPrompt != null)
-        {
-            lockedPrompt.SetActive(false);
-        }
+        
     }
 
     // Update is called once per frame
@@ -67,17 +61,14 @@ public class DoorController : MonoBehaviour
     {
         if (state.IsLocked)
         {
-            bool hasKey = playerInventory != null && playerInventory.Inventory.Has(requiredKey);
+            bool hasKey = playerInventory != null && playerInventory.Inventory.Has(requiredKeyId);
             if (!hasKey)
             {
                 if (doorLocked != null)
                     doorAudio.PlayOneShot(doorLocked);
-
-                ShowLockedPrompt();
                 return;
             }
             state.Unlock();
-            HideLockedPrompt();
         }
         Toggle();
     }
@@ -108,33 +99,9 @@ public class DoorController : MonoBehaviour
 
     }
 
-    private void ShowLockedPrompt()
-    {
-        if (lockedPrompt == null) return; // Si gameobject est null
+    
 
-        lockedPrompt.SetActive(true);
-
-        if (hidePromptRoutine != null)
-            StopCoroutine(hidePromptRoutine);
-        hidePromptRoutine = StartCoroutine(HidePromptAfterDelay());
-    }
-
-    private System.Collections.IEnumerator HidePromptAfterDelay()
-    {
-        yield return new WaitForSeconds(lockedPromptDuration);
-        HideLockedPrompt();
-    }
-
-    private void HideLockedPrompt()
-    {
-        if (hidePromptRoutine != null) // Si coroutine is pas null
-        {
-            StopCoroutine(hidePromptRoutine); // Arrête le
-            hidePromptRoutine = null;
-        }
-        if (lockedPrompt != null)
-            lockedPrompt.SetActive(false);
-    }
+    
 
     private void OnTriggerEnter(Collider other)
     {
@@ -150,8 +117,8 @@ public class DoorController : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = false;
-            playerInventory = null;
-            HideLockedPrompt();
+           // playerInventory = null;
+           
         }
     }
 }
