@@ -2,53 +2,76 @@ using UnityEngine;
 
 public class DoorPromptTrigger : MonoBehaviour
 {
-
-    [SerializeField] private GameObject promptObject; // Mettre le Text(TMP)
+    [SerializeField] private GameObject promptObject;        // « E : ouvrir/fermer »
+    [SerializeField] private GameObject lockedPromptObject;  // « Porte verrouillée »
+    [SerializeField] private DoorController door;
     [SerializeField] private string playerTag = "Player";
 
     private bool playerInRange;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private bool dismissed; // le joueur a utilisé la porte : on cache le prompt jusqu'à ce qu'il parte
+    private PlayerInventory playerInventory;
+
     void Start()
     {
-        if(promptObject != null)
-        {
-            promptObject.SetActive(false);
-        }
+        if (door == null)
+            door = GetComponentInParent<DoorController>();
+
+        HideAll();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if(playerInRange && Input.GetKeyDown(KeyCode.E))
+        if (!playerInRange) return;
+
+        bool blocked = IsBlocked();
+
+        if (Input.GetKeyDown(KeyCode.E) && !blocked)
+            dismissed = true;
+
+        if (dismissed)
         {
-            if (promptObject != null)
-            {
-                promptObject.SetActive(false);
-            }
+            HideAll();
+            return;
         }
+
+        SetActive(lockedPromptObject, blocked);
+        SetActive(promptObject, !blocked);
+    }
+
+    // Verrouillée et le joueur n'a pas la clé
+    private bool IsBlocked()
+    {
+        if (door == null || !door.IsLocked) return false;
+        return playerInventory == null || !playerInventory.Inventory.Has(door.RequiredKeyId);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag(playerTag))
-        {
-            playerInRange = true;
-            if(promptObject != null)
-            {
-                promptObject.SetActive(true);
-            }
-        }
+        if (!other.CompareTag(playerTag)) return;
+
+        playerInRange = true;
+        dismissed = false;
+        playerInventory = other.GetComponentInParent<PlayerInventory>();
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag(playerTag))
-        {
-            playerInRange = false;
-            if(promptObject != null)
-            {
-                promptObject.SetActive(false);
-            }
-        }
+        if (!other.CompareTag(playerTag)) return;
+
+        playerInRange = false;
+        playerInventory = null;
+        HideAll();
+    }
+
+    private void HideAll()
+    {
+        SetActive(promptObject, false);
+        SetActive(lockedPromptObject, false);
+    }
+
+    private static void SetActive(GameObject go, bool value)
+    {
+        if (go != null && go.activeSelf != value)
+            go.SetActive(value);
     }
 }

@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
     public InputAction moveAction;
     public Vector2 moveInput;
     public InputAction running;
-    [SerializeField] private float speed = 4.0f;
+    [SerializeField] private float speed = 2.5f;
 
     private AudioSource playerAudio;
     public AudioClip audioFootsteps;
@@ -29,11 +29,11 @@ public class PlayerController : MonoBehaviour
     {
         if (running.IsPressed())
         {
-            speed = 8.0f;
+            speed = 5.0f;
         }
         else
         {
-            speed = 4.0f;
+            speed = 2.5f;
         }
 
         moveInput = moveAction.ReadValue<Vector2>();

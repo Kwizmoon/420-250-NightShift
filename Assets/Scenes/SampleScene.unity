@@ -418,9 +418,29 @@ PrefabInstance:
       propertyPath: centreChambre
       value: 
       objectReference: {fileID: 1440708276}
+    - target: {fileID: 6839234964235211437, guid: 48ce0cafad57d364cb841f81d4278bf1, type: 3}
+      propertyPath: transformationEffect
+      value: 
+      objectReference: {fileID: 1733500380}
+    - target: {fileID: 6839234964235211437, guid: 48ce0cafad57d364cb841f81d4278bf1, type: 3}
+      propertyPath: scriptPoursuitePartenaire
+      value: 
+      objectReference: {fileID: 1165573605}
+    - target: {fileID: 6839234964235211437, guid: 48ce0cafad57d364cb841f81d4278bf1, type: 3}
+      propertyPath: utiliserDeplacementInterneEnPoursuite
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7641217858500354262, guid: 48ce0cafad57d364cb841f81d4278bf1, type: 3}
       propertyPath: m_Name
       value: GrannyTransformation
+      objectReference: {fileID: 0}
+    - target: {fileID: 8478427990369231925, guid: 48ce0cafad57d364cb841f81d4278bf1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.446
+      objectReference: {fileID: 0}
+    - target: {fileID: 9143079077926649487, guid: 48ce0cafad57d364cb841f81d4278bf1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2442,6 +2462,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &1165573605 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 142294035289680415, guid: ea3b14b24966e5743973bfbbc11c73b9, type: 3}
+  m_PrefabInstance: {fileID: 8116786289487435590}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6714d20a3edd5b4c8735fa6fe67fe1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1 &1180978076 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 702282882234841814, guid: 7f69d17cd97e617449718ad785d7f364, type: 3}
@@ -3967,6 +3998,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 900090091706458242, guid: 7f69d17cd97e617449718ad785d7f364, type: 3}
+--- !u!198 &1733500380 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 83586029514802011, guid: 48ce0cafad57d364cb841f81d4278bf1, type: 3}
+  m_PrefabInstance: {fileID: 163719076}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1736473104 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2441438229028779435, guid: 7f69d17cd97e617449718ad785d7f364, type: 3}
@@ -4252,6 +4288,38 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: RestartButton, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 4207744605288930982, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4207744605288930982, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4207744605288930982, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4207744605288930982, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4330991677728906884, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4330991677728906884, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4330991677728906884, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4330991677728906884, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4346848821585347170, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
       propertyPath: m_Name
       value: Restart
@@ -4296,6 +4364,22 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 8276650583702074246, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8276650583702074246, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8276650583702074246, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8276650583702074246, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

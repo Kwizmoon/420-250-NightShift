@@ -2,32 +2,35 @@ using UnityEngine;
 
 public class FlashLightController : MonoBehaviour
 {
+    [SerializeField] private GameObject flashlightLight;
+    [SerializeField] private AudioSource flashAudio;
+    [SerializeField] private AudioClip flashClick;
 
-    public GameObject flashlightLight;
     private bool isOn = false;
 
-    public AudioSource flashAudio;
-
-    public AudioClip flashClick;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        flashAudio = GetComponent<AudioSource>();
+        if (flashAudio == null)
+            flashAudio = GetComponent<AudioSource>(); // seulement si rien n'est assigné
 
-        if(flashlightLight != null)
-        {
+        if (flashlightLight == null)
+            flashlightLight = GetComponentInChildren<Light>(true)?.gameObject;
+
+        if (flashlightLight != null)
             flashlightLight.SetActive(false);
-        }
+        else
+            Debug.LogWarning("FlashLightController : aucun Spot Light trouvé", this);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            isOn = !isOn;
-            flashlightLight.SetActive(isOn);
+        if (!Input.GetKeyDown(KeyCode.F)) return;
+        if (flashlightLight == null) return;
+
+        isOn = !isOn;
+        flashlightLight.SetActive(isOn);
+
+        if (flashAudio != null && flashClick != null)
             flashAudio.PlayOneShot(flashClick, 2.0f);
-        }
     }
 }
