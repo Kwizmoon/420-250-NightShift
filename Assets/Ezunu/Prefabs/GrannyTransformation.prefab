@@ -4846,6 +4846,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2713269604501284628}
   - component: {fileID: 6839234964235211437}
+  - component: {fileID: 6470340597696653109}
+  - component: {fileID: 8480979408765912848}
   m_Layer: 0
   m_Name: GrannyTransformation
   m_TagString: Untagged
@@ -4890,7 +4892,6 @@ MonoBehaviour:
   animatorHumain: {fileID: 7073481366078066075}
   animatorMonstre: {fileID: 2542635494161923663}
   dureeTransformation: 3
-  transformationEffect: {fileID: 83586029514802011}
   surTransformation:
     m_PersistentCalls:
       m_Calls: []
@@ -4907,6 +4908,54 @@ MonoBehaviour:
   hauteurYeux: 1.6
   vitesseRotation: 6
   delaiPerteJoueur: 3
+--- !u!54 &6470340597696653109
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7641217858500354262}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
+--- !u!65 &8480979408765912848
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7641217858500354262}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.8, y: 2, z: 0.8}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &3693119347111047178
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5073,12 +5122,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: db335c0ca5f3c8d4bb9da29ccf3a1aca, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: db335c0ca5f3c8d4bb9da29ccf3a1aca, type: 3}
       propertyPath: m_Avatar
       value: 
-      objectReference: {fileID: 9000000, guid: 6a2eb13799fd051478290125fe4116b1, type: 3}
+      objectReference: {fileID: 9000000, guid: d4d8f2f6aa9678647b7e0bb67515aed6, type: 3}
     - target: {fileID: 5866666021909216657, guid: db335c0ca5f3c8d4bb9da29ccf3a1aca, type: 3}
       propertyPath: m_Controller
       value: 
