@@ -43,7 +43,7 @@ public class EditModeTests
 
         // Assert : Détection du joueur
         Assert.IsNotNull(trigger, $"{doorName} : BoxCollider manquant");
-        Assert.IsNotNull(trigger.isTrigger, $"{doorName} : le BoxCollider doit être un trigger");
+        Assert.IsTrue(trigger.isTrigger, $"{doorName} : le BoxCollider doit être un trigger");
 
         // Act : Script, son et effet
         DoorController controller = door.GetComponent<DoorController>();
