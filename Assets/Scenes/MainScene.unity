@@ -1765,6 +1765,7 @@ MonoBehaviour:
   itemId: Flashlight
   playerTag: Player
   equipToEnable: {fileID: 879887453}
+  promptToHide: {fileID: 0}
 --- !u!65 &419668851
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4871,7 +4872,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.1
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: b7886c47ac39b854bb5f9749f68cf23c, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: d4a349c2a9bcfec4abbea68cb46d5ad3, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &1405124066
 Transform:
