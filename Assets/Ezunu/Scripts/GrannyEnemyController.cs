@@ -56,7 +56,9 @@ public class GrannyEnemyController : MonoBehaviour
 
     public GrannyState Etat => etat;
     public bool EstActive => estActive;
-
+    public GameObject FormeHumaine => modeHumain;
+    public GameObject FormeMonstre => modeMonstre;
+    public Animator AnimatorMonstre => animatorMonstre;
     void Start()
     {
         positionDepart = transform.position;
