@@ -23,13 +23,23 @@ public class ObjectDescription : MonoBehaviour
 
     public void AfficherDescription()
     {
+    
         panneau.SetActive(true);
-        typewriter.AfficherTexte(nomObjet + "\n" + description);
+        typewriter.AfficherTexte(description);
+    
+  
     }
 
     public void MasquerDescription()
     {
         panneau.SetActive(false);
+    }
+
+    void OnDisable()
+    {
+        joueurDansZone = false;
+        if (panneau != null)
+            panneau.SetActive(false);
     }
 
     void OnTriggerEnter(Collider other)
