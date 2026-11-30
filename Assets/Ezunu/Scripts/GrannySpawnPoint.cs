@@ -1,29 +1,28 @@
-using System.ComponentModel.Design;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class GrannySpawnPoint : MonoBehaviour
 {
     [Header("Références (à glisser dans l'Inspector)")]
-    [SerializeField] private GameObject modeleAssis;    
-    [SerializeField] private Camera cameraJoueur;       
+    [SerializeField] private GameObject modeleAssis;
+    [SerializeField] private Camera cameraJoueur;
     [SerializeField] private GameManager gameManager;
 
     [Header("Fréquence")]
     [SerializeField, Range(0f, 1f)] private float chanceDeBase = 0.3f;
     [SerializeField, Range(0f, 1f)] private float chanceParTache = 0.1f;
-    [SerializeField] private float delaiEntreApparitions = 20f; 
+    [SerializeField] private float delaiEntreApparitions = 20f;
 
     [Header("Durée")]
-    [SerializeField] private float tempsPourEtreVue = 1f;      
-    [SerializeField] private float dureeMax = 20f;             
+    [SerializeField] private float tempsPourEtreVue = 1f;
+    [SerializeField] private float dureeMax = 20f;
 
     [Header("Événements (sons, lumières... avec Naomi et Markel)")]
     public UnityEvent surApparition;
     public UnityEvent surDisparition;
 
     private bool joueurDansZone = false;
-    private bool apparitionPrevue = false; 
+    private bool apparitionPrevue = false;
     private bool estApparue = false;
     private bool aEteVue = false;
     private float tempsVu = 0f;
@@ -43,12 +42,12 @@ public class GrannySpawnPoint : MonoBehaviour
 
     void Update()
     {
-        if (GameRules.IsGameOver) return; 
+        if (GameRules.IsGameOver) return;
 
         if (minuteurRecharge > 0f) minuteurRecharge -= Time.deltaTime;
 
-      
-        if (gameManager.tachesFinis()) 
+
+        if (gameManager.tachesFinis())
         {
             if (estApparue) Disparaitre();
             return;
@@ -56,7 +55,7 @@ public class GrannySpawnPoint : MonoBehaviour
 
         if (!estApparue)
         {
-           
+
             if (apparitionPrevue && joueurDansZone && !EstDansLaVue())
                 Apparaitre();
             return;
@@ -71,7 +70,7 @@ public class GrannySpawnPoint : MonoBehaviour
             if (tempsVu >= tempsPourEtreVue) aEteVue = true;
         }
 
-       
+
         if ((aEteVue && !visible) || !joueurDansZone || tempsDepuisApparition >= dureeMax)
             Disparaitre();
     }

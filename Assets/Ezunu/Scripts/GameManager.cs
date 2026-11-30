@@ -1,5 +1,3 @@
-using JetBrains.Annotations;
-using UnityEditor.Search;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -13,13 +11,10 @@ public class GameManager : MonoBehaviour
     [Header("Game Over")]
     [SerializeField] private GameObject gameOverUI;
     [SerializeField] private float delaiGameOver = 1.5f;
-   // [SerializeField] private MonoBehaviour[] controleDesactiver;
 
     private int tachesCompletes = 0;
-    //private bool partieTermine = false;
     public int TachesCompletes => tachesCompletes;
     public int NombreTaches => nombreTaches;
-    //public bool PartieTermine => partieTermine; 
 
     void Awake()
     {
@@ -34,24 +29,24 @@ public class GameManager : MonoBehaviour
             enabled = false;
             return;
         }
-        gameOverUI.SetActive(false); 
+        gameOverUI.SetActive(false);
     }
 
-    
+
     void Update()
     {
-        
+
     }
 
     public void terminerTache()
     {
         if (GameRules.IsGameOver) return;
         tachesCompletes = Mathf.Min(tachesCompletes + 1, nombreTaches);
-        if (dialogue != null) dialogue.AfficherReplique(tachesCompletes - 1); 
+        if (dialogue != null) dialogue.AfficherReplique(tachesCompletes - 1);
 
-        if(tachesFinis())
+        if (tachesFinis())
         {
-            granny.Activer(); 
+            granny.Activer();
         }
     }
 
@@ -71,7 +66,7 @@ public class GameManager : MonoBehaviour
     private void AfficherGameOver()
     {
         gameOverUI.SetActive(true);
-        Cursor.lockState = CursorLockMode.None; 
+        Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
