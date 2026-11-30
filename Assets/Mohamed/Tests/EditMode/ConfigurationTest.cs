@@ -6,72 +6,94 @@ using UnityEngine;
 public class PlayerEditModeTests {
     private const string ScenePath = "Assets/Scenes/PrincipaleScene.unity";
     private const string PlayerName = "Player";
-    private const string HammerPrefabPath = "Assets/Mohamed/Prefabs/hammer Variant.prefab";
+    private const float MinSensitivity = 0.01f;
+    private const float MaxSensitivity = 10f;
 
-    [Test]
-    public void TestPlayerConfig()
+    // Ouvre la scène et retourne le joueur
+    private GameObject OpenSceneAndFindPlayer()
     {
-        // Arrange
-        SceneAsset sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
-        Assert.IsNotNull(sceneAsset, $"Aucune scène trouvée à {ScenePath}");
+        Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath), $"Aucune scène trouvée à {ScenePath}");
         EditorSceneManager.OpenScene(ScenePath);
 
         GameObject player = GameObject.Find(PlayerName);
         Assert.IsNotNull(player, $"{PlayerName} n'a pas été trouvé dans la scène.");
+        return player;
+    }
 
-        // Act : Déplacement et audio de pas
-        PlayerController playerController = player.GetComponent<PlayerController>();
-        GameObject mainCameraObj = GameObject.Find("Main Camera");
-        AudioSource cameraAudio = mainCameraObj != null ? mainCameraObj.GetComponent<AudioSource>() : null;
+    [Test]
+    public void TestPlayerMovementConfig()
+    {
+        GameObject player = OpenSceneAndFindPlayer();
+        PlayerController controller = player.GetComponent<PlayerController>();
+        GameObject mainCamera = GameObject.Find("Main Camera");
 
-        // Assert : Déplacement et audio de pas
-        Assert.IsNotNull(playerController, $"{PlayerName} : PlayerController manquant");
-        Assert.Greater(playerController.speed, 0f, $"{PlayerName} : speed doit être supérieur à 0");
-        Assert.IsNotNull(playerController.audioFootsteps, $"{PlayerName} : audioFootsteps manquant sur PlayerController");
-        Assert.IsNotNull(mainCameraObj, $"{PlayerName} : 'Main Camera' introuvable dans la scène");
-        Assert.IsNotNull(cameraAudio, $"{PlayerName} : AudioSource manquant sur 'Main Camera'");
+        Assert.IsNotNull(controller, "PlayerController manquant");
+        // speed est écrasé dans Update, donc on vérifie plutôt que les touches existent
+        Assert.Greater(controller.moveAction.bindings.Count, 0, "moveAction sans touche assignée");
+        Assert.IsNotNull(controller.audioFootsteps, "audioFootsteps manquant");
+        Assert.IsNotNull(mainCamera, "'Main Camera' introuvable");
+        Assert.IsNotNull(mainCamera.GetComponent<AudioSource>(), "AudioSource manquant sur 'Main Camera'");
+    }
 
-        // Act : Caméra et rotation
+    [Test]
+    public void TestMouseLookConfig()
+    {
+        GameObject player = OpenSceneAndFindPlayer();
         MouseLook mouseLook = player.GetComponentInChildren<MouseLook>(true);
 
-        // Assert : Caméra et rotation
-        Assert.IsNotNull(mouseLook, $"{PlayerName} : MouseLook manquant");
-        Assert.Greater(mouseLook.mouseSensitivity, 0f, $"{PlayerName} : mouseSensitivity doit être supérieur à 0");
-        Assert.IsNotNull(mouseLook.playerBody, $"{PlayerName} : playerBody non assigné sur MouseLook");
+        Assert.IsNotNull(mouseLook, "MouseLook manquant");
+        // Une plage plutôt que > 0 : détecte une sensibilité trop élevée (ex. 50)
+        Assert.GreaterOrEqual(mouseLook.mouseSensitivity, MinSensitivity, "mouseSensitivity trop basse");
+        Assert.LessOrEqual(mouseLook.mouseSensitivity, MaxSensitivity, "mouseSensitivity trop haute");
+        Assert.IsNotNull(mouseLook.playerBody, "playerBody non assigné");
+        Assert.IsTrue(mouseLook.transform.IsChildOf(mouseLook.playerBody),
+            "La caméra doit être enfant de playerBody");
+    }
 
-        // Act : Équipement et attaque
+    [Test]
+    public void TestEquipConfig()
+    {
+        GameObject player = OpenSceneAndFindPlayer();
         ItemEquip itemEquip = player.GetComponent<ItemEquip>();
-        WeaponAttack weaponAttack = player.GetComponentInChildren<WeaponAttack>(true);
-        GameObject leftHand = GameObject.Find("LeftHand");
-        GameObject rightHand = GameObject.Find("RightHand");
+        Camera camera = player.GetComponentInChildren<Camera>(true);
 
-        // Assert : Équipement et attaque
-        Assert.IsNotNull(itemEquip, $"{PlayerName} : ItemEquip manquant");
-        Assert.IsNotNull(leftHand, $"{PlayerName} : 'LeftHand' introuvable dans la scène");
-        Assert.IsNotNull(rightHand, $"{PlayerName} : 'RightHand' introuvable dans la scène");
-        Assert.IsNotNull(itemEquip.inventory, $"{PlayerName} : inventory non assigné sur ItemEquip");
-        Assert.GreaterOrEqual(itemEquip.inventory.Length, 2, $"{PlayerName} : inventory doit contenir au moins 2 objets (lampe et arme)");
-        Assert.IsNotNull(itemEquip.inventory[0], $"{PlayerName} : inventory[0] (lampe) non assigné");
-        Assert.IsNotNull(itemEquip.inventory[1], $"{PlayerName} : inventory[1] (arme) non assigné");
-        Assert.IsNotNull(weaponAttack, $"{PlayerName} : WeaponAttack manquant");
-        Assert.IsNotNull(weaponAttack.attackHintUI, $"{PlayerName} : attackHintUI non assigné sur WeaponAttack du Player");
+        Assert.IsNotNull(itemEquip, "ItemEquip manquant");
+        Assert.GreaterOrEqual(itemEquip.inventory.Length, 2, "inventory doit contenir au moins 2 objets");
+        Assert.IsNotNull(itemEquip.inventory[0], "inventory[0] (lampe) non assigné");
+        Assert.IsNotNull(itemEquip.inventory[1], "inventory[1] (arme) non assigné");
+        Assert.IsNotNull(GameObject.Find("LeftHand"), "'LeftHand' introuvable");
+        Assert.IsNotNull(camera, "Aucune caméra sous Player");
+        // WeaponAttack cherche RightHand directement sous la caméra
+        Assert.IsNotNull(camera.transform.Find("RightHand"), "'RightHand' doit être enfant de la caméra");
+    }
+
+    [Test]
+    public void TestAttackHintConfig()
+    {
+        GameObject player = OpenSceneAndFindPlayer();
+        WeaponAttack weaponAttack = player.GetComponentInChildren<WeaponAttack>(true);
+
+        Assert.IsNotNull(weaponAttack, "WeaponAttack manquant");
+        Assert.IsNotNull(weaponAttack.attackHintUI, "attackHintUI non assigné");
     }
 
     [Test]
     public void TestHammerConfig()
     {
-        // Arrange : Chargement du prefab du marteau
-        GameObject hammerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(HammerPrefabPath);
-        Assert.IsNotNull(hammerPrefab, $"Prefab du marteau introuvable à {HammerPrefabPath}");
+        GameObject player = OpenSceneAndFindPlayer();
+        GameObject hammer = player.GetComponent<ItemEquip>().inventory[1];
+        Assert.IsNotNull(hammer, "inventory[1] non assigné");
 
-        // Act : Particules et audio de swing (sur le prefab du marteau)
-        HammerSwing hammerSwing = hammerPrefab.GetComponentInChildren<HammerSwing>(true);
-        SwingAudio swingAudio = hammerPrefab.GetComponentInChildren<SwingAudio>(true);
+        // WeaponAttack lit ces composants sur la racine de l'arme
+        HammerSwing swing = hammer.GetComponent<HammerSwing>();
+        Animator animator = hammer.GetComponent<Animator>();
+        SwingAudio audio = hammer.GetComponentInChildren<SwingAudio>(true);
 
-        // Assert : Particules et audio de swing
-        Assert.IsNotNull(hammerSwing, "Hammer : HammerSwing manquant sur le prefab du marteau");
-        Assert.IsNotNull(hammerSwing.swingParticles, "Hammer : swingParticles non assigné sur HammerSwing");
-        Assert.IsNotNull(swingAudio, "Hammer : SwingAudio manquant sur le prefab du marteau");
-        Assert.IsNotNull(swingAudio.attackAudio, "Hammer : attackAudio non assigné sur SwingAudio");
+        Assert.IsNotNull(swing, "HammerSwing doit être sur la racine du marteau");
+        Assert.IsNotNull(swing.swingParticles, "swingParticles non assigné");
+        Assert.IsNotNull(audio, "SwingAudio manquant");
+        Assert.IsNotNull(audio.attackAudio, "attackAudio non assigné");
+        Assert.IsNotNull(animator, "Animator doit être sur la racine du marteau");
+        Assert.IsNotNull(animator.runtimeAnimatorController, "Animator sans controller assigné");
     }
 }
