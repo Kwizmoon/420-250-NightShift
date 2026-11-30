@@ -172,11 +172,7 @@ public class GrannyEnemyController : MonoBehaviour
         estActive = true;
 
         AfficherForme(humaine: false);
-
-        distanceVision = distanceVisionMonstre;
-        angleVision = angleVisionMonstre;
-        vitesseCourse = vitesseCourseMonstre;
-        rayonLaisse = rayonLaisseMonstre;
+        AppliquerStatsMonstre();
 
         etat = GrannyState.Transformation;
         minuteurTransformation = dureeTransformation;
@@ -185,6 +181,13 @@ public class GrannyEnemyController : MonoBehaviour
         surTransformation?.Invoke();
     }
 
+    private void AppliquerStatsMonstre()
+    {
+        distanceVision = distanceVisionMonstre;
+        angleVision = angleVisionMonstre;
+        vitesseCourse = vitesseCourseMonstre;
+        rayonLaisse = rayonLaisseMonstre;
+    }
     private void JouerEffetsTransformation()
     {
         if (sourceSon != null && sonCri != null) sourceSon.PlayOneShot(sonCri);
