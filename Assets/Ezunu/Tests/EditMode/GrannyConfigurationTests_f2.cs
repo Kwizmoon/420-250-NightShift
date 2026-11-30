@@ -2,12 +2,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-// Test de configuration : vérifie les aspects du prefab GrannyTransformation.
-//  1) Les deux formes (humaine / monstre) sont assignées et font partie du prefab.
-//  2) La physique permet à OnTriggerEnter de détecter le joueur (Rigidbody cinématique, colliders en trigger).
-// Le test passe par les propriétés publiques du script, pas par les noms des champs privés :
-// renommer un champ privé (refactorisation) ne le fait plus échouer.
-public class GrannyConfigurationTests
+public class GrannyConfigurationTests_f2
 {
     private const string CheminPrefab = "Assets/Ezunu/Prefabs/GrannyTransformation.prefab";
 
