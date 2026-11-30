@@ -6,7 +6,6 @@ using UnityEngine;
 public class PlayerEditModeTests {
     private const string ScenePath = "Assets/Scenes/PrincipaleScene.unity";
     private const string PlayerName = "Player";
-    private const string HammerPrefabPath = "Assets/Mohamed/Prefabs/hammer Variant.prefab";
     private const float MinSensitivity = 0.01f;
     private const float MaxSensitivity = 10f;
 
@@ -56,13 +55,16 @@ public class PlayerEditModeTests {
     {
         GameObject player = OpenSceneAndFindPlayer();
         ItemEquip itemEquip = player.GetComponent<ItemEquip>();
+        Camera camera = player.GetComponentInChildren<Camera>(true);
 
         Assert.IsNotNull(itemEquip, "ItemEquip manquant");
-        Assert.IsNotNull(GameObject.Find("LeftHand"), "'LeftHand' introuvable");
-        Assert.IsNotNull(GameObject.Find("RightHand"), "'RightHand' introuvable");
         Assert.GreaterOrEqual(itemEquip.inventory.Length, 2, "inventory doit contenir au moins 2 objets");
         Assert.IsNotNull(itemEquip.inventory[0], "inventory[0] (lampe) non assigné");
         Assert.IsNotNull(itemEquip.inventory[1], "inventory[1] (arme) non assigné");
+        Assert.IsNotNull(GameObject.Find("LeftHand"), "'LeftHand' introuvable");
+        Assert.IsNotNull(camera, "Aucune caméra sous Player");
+        // WeaponAttack cherche RightHand directement sous la caméra
+        Assert.IsNotNull(camera.transform.Find("RightHand"), "'RightHand' doit être enfant de la caméra");
     }
 
     [Test]
@@ -78,15 +80,20 @@ public class PlayerEditModeTests {
     [Test]
     public void TestHammerConfig()
     {
-        GameObject hammer = AssetDatabase.LoadAssetAtPath<GameObject>(HammerPrefabPath);
-        Assert.IsNotNull(hammer, $"Prefab introuvable à {HammerPrefabPath}");
+        GameObject player = OpenSceneAndFindPlayer();
+        GameObject hammer = player.GetComponent<ItemEquip>().inventory[1];
+        Assert.IsNotNull(hammer, "inventory[1] non assigné");
 
-        HammerSwing swing = hammer.GetComponentInChildren<HammerSwing>(true);
+        // WeaponAttack lit ces composants sur la racine de l'arme
+        HammerSwing swing = hammer.GetComponent<HammerSwing>();
+        Animator animator = hammer.GetComponent<Animator>();
         SwingAudio audio = hammer.GetComponentInChildren<SwingAudio>(true);
 
-        Assert.IsNotNull(swing, "HammerSwing manquant");
+        Assert.IsNotNull(swing, "HammerSwing doit être sur la racine du marteau");
         Assert.IsNotNull(swing.swingParticles, "swingParticles non assigné");
         Assert.IsNotNull(audio, "SwingAudio manquant");
         Assert.IsNotNull(audio.attackAudio, "attackAudio non assigné");
+        Assert.IsNotNull(animator, "Animator doit être sur la racine du marteau");
+        Assert.IsNotNull(animator.runtimeAnimatorController, "Animator sans controller assigné");
     }
 }
