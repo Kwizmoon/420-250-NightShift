@@ -124,6 +124,8 @@ public class GrannyEnemyController : MonoBehaviour
     {
         if (GameRules.IsGameOver) return;
 
+        if (joueur == null) return;
+
         if (!estActive)
         {
             RegarderJoueurSiProche();
@@ -195,6 +197,8 @@ public class GrannyEnemyController : MonoBehaviour
 
     public bool PeutVoirJoueur()
     {
+        if (joueur == null) return false;
+
         Vector3 yeux = transform.position + Vector3.up * hauteurYeux;
         Vector3 cible = joueur.position + Vector3.up * hauteurYeux;
 
