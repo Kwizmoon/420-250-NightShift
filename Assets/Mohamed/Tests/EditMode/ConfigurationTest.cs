@@ -7,6 +7,8 @@ public class PlayerEditModeTests {
     private const string ScenePath = "Assets/Scenes/PrincipaleScene.unity";
     private const string PlayerName = "Player";
     private const string HammerPrefabPath = "Assets/Mohamed/Prefabs/hammer Variant.prefab";
+    private const float MinSensitivity = 0.01f;
+    private const float MaxSensitivity = 10f;
 
     // Ouvre la scène et retourne le joueur
     private GameObject OpenSceneAndFindPlayer()
@@ -27,7 +29,8 @@ public class PlayerEditModeTests {
         GameObject mainCamera = GameObject.Find("Main Camera");
 
         Assert.IsNotNull(controller, "PlayerController manquant");
-        Assert.Greater(controller.speed, 0f, "speed doit être supérieur à 0");
+        // speed est écrasé dans Update, donc on vérifie plutôt que les touches existent
+        Assert.Greater(controller.moveAction.bindings.Count, 0, "moveAction sans touche assignée");
         Assert.IsNotNull(controller.audioFootsteps, "audioFootsteps manquant");
         Assert.IsNotNull(mainCamera, "'Main Camera' introuvable");
         Assert.IsNotNull(mainCamera.GetComponent<AudioSource>(), "AudioSource manquant sur 'Main Camera'");
@@ -40,8 +43,12 @@ public class PlayerEditModeTests {
         MouseLook mouseLook = player.GetComponentInChildren<MouseLook>(true);
 
         Assert.IsNotNull(mouseLook, "MouseLook manquant");
-        Assert.Greater(mouseLook.mouseSensitivity, 0f, "mouseSensitivity doit être supérieur à 0");
+        // Une plage plutôt que > 0 : détecte une sensibilité trop élevée (ex. 50)
+        Assert.GreaterOrEqual(mouseLook.mouseSensitivity, MinSensitivity, "mouseSensitivity trop basse");
+        Assert.LessOrEqual(mouseLook.mouseSensitivity, MaxSensitivity, "mouseSensitivity trop haute");
         Assert.IsNotNull(mouseLook.playerBody, "playerBody non assigné");
+        Assert.IsTrue(mouseLook.transform.IsChildOf(mouseLook.playerBody),
+            "La caméra doit être enfant de playerBody");
     }
 
     [Test]
