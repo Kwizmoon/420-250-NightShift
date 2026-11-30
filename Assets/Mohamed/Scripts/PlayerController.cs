@@ -13,6 +13,8 @@ public class PlayerController : MonoBehaviour
     private AudioSource playerAudio;
     public AudioClip audioFootsteps;
 
+    public AudioClip audioRunning;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -30,10 +32,12 @@ public class PlayerController : MonoBehaviour
         if (running.IsPressed())
         {
             speed = 5.0f;
+            playerAudio.clip = audioRunning;
         }
         else
         {
             speed = 2.5f;
+            playerAudio.clip = audioFootsteps;
         }
 
         moveInput = moveAction.ReadValue<Vector2>();
