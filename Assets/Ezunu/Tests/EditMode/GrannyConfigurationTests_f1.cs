@@ -2,7 +2,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-public class GrannyConfigurationTests
+public class GrannyConfigurationTests_f1
 {
     private const string CheminPrefab = "Assets/Ezunu/Prefabs/GrannyTransformation.prefab";
 
