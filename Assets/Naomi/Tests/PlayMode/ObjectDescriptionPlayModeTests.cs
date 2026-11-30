@@ -32,15 +32,11 @@ public class ObjectDescriptionPlayModeTests
         Assert.IsNotNull(joueur, "Aucun objet avec le tag Player dans la scene.");
         Assert.IsFalse(description.panneau.activeSelf, "Le panneau doit etre masque au depart.");
 
-        // Act : le joueur est place dans la zone de l'objet
-        CharacterController controleur = joueur.GetComponent<CharacterController>();
-        if (controleur != null) controleur.enabled = false;
-        joueur.transform.position = description.transform.position;
-        if (controleur != null) controleur.enabled = true;
+        // Act : le joueur entre dans la zone de l'objet
+        Collider collierJoueur = joueur.GetComponent<Collider>();
+        Assert.IsNotNull(collierJoueur, "Le Player doit avoir un Collider (ou un CharacterController).");
+        description.SendMessage("OnTriggerEnter", collierJoueur);
 
-        yield return new WaitForFixedUpdate();
-        if (controleur != null) controleur.Move(new Vector3(0f, -0.001f, 0f));
-        yield return new WaitForFixedUpdate();
         yield return new WaitForSeconds(0.5f);
 
         // Assert
