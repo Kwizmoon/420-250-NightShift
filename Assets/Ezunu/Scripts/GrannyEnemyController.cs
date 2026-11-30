@@ -8,7 +8,7 @@ public class GrannyEnemyController : MonoBehaviour
     [Header("Références (à glisser dans l'Inspector)")]
     [SerializeField] private Transform joueur;
     [SerializeField] private GameManager gameManager;
-    [SerializeField] private Transform centreChambre;  
+    [SerializeField] private Transform centreChambre;
 
     [Header("Formes")]
     [SerializeField] private GameObject modeHumain;
@@ -16,9 +16,14 @@ public class GrannyEnemyController : MonoBehaviour
     [SerializeField] private Animator animatorHumain;
     [SerializeField] private Animator animatorMonstre;
     [SerializeField] private float dureeTransformation = 3f;
-    public UnityEvent surTransformation;               
+    public UnityEvent surTransformation;
+
+    [Header("Son de transformation (optionnel)")]
+    [SerializeField] private AudioSource sourceSon;
+    [SerializeField] private AudioClip sonCri;
+
     [Header("Phase humaine")]
-    [SerializeField] private float distanceRegard = 5f; 
+    [SerializeField] private float distanceRegard = 5f;
     [SerializeField] private float vitesseRegard = 1.5f;
 
     [Header("Phase humaine : vision et déplacement")]
@@ -43,15 +48,19 @@ public class GrannyEnemyController : MonoBehaviour
     private bool estActive = false;
     private float tempsSansVoir = 0f;
     private float minuteurTransformation = 0f;
+    private Vector3 positionDepart;
 
     public GrannyState Etat => etat;
     public bool EstActive => estActive;
 
     void Start()
     {
+        positionDepart = transform.position;
+        CompleterReferencesManquantes();
+
         if (joueur == null || gameManager == null)
         {
-            Debug.LogError("GrannyEnemyController : joueur ou gameManager non assigné.", this);
+            Debug.LogError("GrannyEnemyController : joueur ou gameManager introuvable (le tag ou gameManager)", this);
             enabled = false;
             return;
         }
@@ -68,16 +77,48 @@ public class GrannyEnemyController : MonoBehaviour
             return;
         }
 
-        if (centreChambre == null) centreChambre = transform;
+        AfficherForme(humaine: true);
+    }
 
-        modeHumain.SetActive(true);
-        modeMonstre.SetActive(false);
-        animator = animatorHumain;
+ 
+    public void Configurer(Transform nouveauJoueur, GameManager nouveauGameManager,
+                           GameObject formeHumaine, GameObject formeMonstre, float duree)
+    {
+        joueur = nouveauJoueur;
+        gameManager = nouveauGameManager;
+        modeHumain = formeHumaine;
+        modeMonstre = formeMonstre;
+        dureeTransformation = duree;
+    }
+
+    private void CompleterReferencesManquantes()
+    {
+        
+        if (joueur == null || !joueur.gameObject.scene.IsValid())
+        {
+            GameObject joueurScene = GameObject.FindWithTag("Player");
+            joueur = joueurScene != null ? joueurScene.transform : null;
+        }
+
+        if (gameManager == null)
+            gameManager = FindFirstObjectByType<GameManager>();
+
+        if (animatorHumain == null && modeHumain != null)
+            animatorHumain = modeHumain.GetComponentInChildren<Animator>(true);
+        if (animatorMonstre == null && modeMonstre != null)
+            animatorMonstre = modeMonstre.GetComponentInChildren<Animator>(true);
+    }
+
+    private void AfficherForme(bool humaine)
+    {
+        modeHumain.SetActive(humaine);
+        modeMonstre.SetActive(!humaine);
+        animator = humaine ? animatorHumain : animatorMonstre;
     }
 
     void Update()
     {
-        if (GameRules.IsGameOver) return; 
+        if (GameRules.IsGameOver) return;
 
         if (!estActive)
         {
@@ -94,7 +135,7 @@ public class GrannyEnemyController : MonoBehaviour
         }
     }
 
-    
+
 
     void OnTriggerEnter(Collider other)
     {
@@ -118,11 +159,15 @@ public class GrannyEnemyController : MonoBehaviour
     public void Activer()
     {
         if (estActive) return;
+        CompleterReferencesManquantes(); 
+        if (modeHumain == null || modeMonstre == null)
+        {
+            Debug.LogError("GrannyEnemyController : impossible de se transformer, formes non assignées.", this);
+            return;
+        }
         estActive = true;
 
-        modeHumain.SetActive(false);
-        modeMonstre.SetActive(true);
-        animator = animatorMonstre;
+        AfficherForme(humaine: false);
 
         distanceVision = distanceVisionMonstre;
         angleVision = angleVisionMonstre;
@@ -132,7 +177,13 @@ public class GrannyEnemyController : MonoBehaviour
         etat = GrannyState.Transformation;
         minuteurTransformation = dureeTransformation;
         DeclencherAnimation("Scream_trig");
+        JouerEffetsTransformation();
         surTransformation?.Invoke();
+    }
+
+    private void JouerEffetsTransformation()
+    {
+        if (sourceSon != null && sonCri != null) sourceSon.PlayOneShot(sonCri);
     }
 
     public bool PeutVoirJoueur()
@@ -191,13 +242,13 @@ public class GrannyEnemyController : MonoBehaviour
             return;
         }
 
-        if (DistanceHorizontale(transform.position, centreChambre.position) < 0.3f)
+        if (DistanceHorizontale(transform.position, PositionCentre) < 0.3f)
         {
             ChangerEtat(GrannyState.Attente);
             return;
         }
 
-        DeplacerVers(centreChambre.position);
+        DeplacerVers(PositionCentre);
     }
 
     private void Attaquer()
@@ -231,7 +282,7 @@ public class GrannyEnemyController : MonoBehaviour
         TournerVers(cible, vitesseRotation);
 
         Vector3 prochainePosition = transform.position + transform.forward * vitesseCourse * Time.deltaTime;
-        if (GrannyVision.EstDansLaisse(prochainePosition, centreChambre.position, rayonLaisse))
+        if (GrannyVision.EstDansLaisse(prochainePosition, PositionCentre, rayonLaisse))
             transform.position = prochainePosition;
     }
 
@@ -240,6 +291,8 @@ public class GrannyEnemyController : MonoBehaviour
         if (animator != null) animator.SetTrigger(nomTrigger);
     }
 
+    private Vector3 PositionCentre => centreChambre != null ? centreChambre.position : positionDepart;
+
     private static float DistanceHorizontale(Vector3 a, Vector3 b)
     {
         a.y = 0f; b.y = 0f;
@@ -247,7 +300,8 @@ public class GrannyEnemyController : MonoBehaviour
     }
     void OnDrawGizmosSelected()
     {
-        Vector3 centre = centreChambre != null ? centreChambre.position : transform.position;
+        Vector3 centre = centreChambre != null ? centreChambre.position
+                       : (Application.isPlaying ? positionDepart : transform.position);
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(centre, rayonLaisse);
         Gizmos.color = Color.cyan;
