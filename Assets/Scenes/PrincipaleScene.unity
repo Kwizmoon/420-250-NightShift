@@ -9403,9 +9403,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 779354612}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 81, y: -1}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 11, y: 74}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &998675322
@@ -9613,7 +9613,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -265.88287, y: 0, z: -243.5206, w: 0}
+  m_margin: {x: -268.97476, y: -1.8564243, z: -243.5206, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -11620,6 +11620,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 873354065480093428, guid: 3e6dc8198b26fa84aae0f1bfc5216517, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1386595763}
+    - targetCorrespondingSourceObject: {fileID: 873354065480093428, guid: 3e6dc8198b26fa84aae0f1bfc5216517, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1386595768}
   m_SourcePrefab: {fileID: 100100000, guid: 3e6dc8198b26fa84aae0f1bfc5216517, type: 3}
 --- !u!1 &1386595756 stripped
 GameObject:
@@ -11677,6 +11680,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Scripts::FlashlightPrompt
   promptObject: {fileID: 255567854}
   playerTag: Player
+--- !u!114 &1386595768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386595756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28ce1c2c9f6f4ae4d82ddb30608ef7fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NaomiScripts::ObjectDescription
+  nomObjet: 
+  description: "Une cl\xE9. Je me demande ce qu'elle ouvre."
+  idTache: 2
+  panneau: {fileID: 779354611}
+  typewriter: {fileID: 779354614}
 --- !u!64 &1387995790
 MeshCollider:
   m_ObjectHideFlags: 0
