@@ -239,6 +239,7 @@ GameObject:
   m_Component:
   - component: {fileID: 99391414}
   - component: {fileID: 99391415}
+  - component: {fileID: 99391416}
   m_Layer: 0
   m_Name: ChaiseSpawner
   m_TagString: Untagged
@@ -278,6 +279,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
   objects: []
   spawnPoints: []
+  interval: 20
+--- !u!114 &99391416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 99391413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 515880399056251927}
+  - {fileID: 8638386220285123329}
+  spawnPoints:
+  - {fileID: 1900000002}
+  - {fileID: 1900000011}
+  - {fileID: 1900000020}
+  interval: 20
+--- !u!114 &105156506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 4116957553335675788}
+  - {fileID: 2053821872137495838}
+  spawnPoints:
+  - {fileID: 1900000014}
+  - {fileID: 1900000016}
+  - {fileID: 1900000018}
   interval: 20
 --- !u!64 &113518542
 MeshCollider:
@@ -421,6 +462,7 @@ GameObject:
   m_Component:
   - component: {fileID: 219538626}
   - component: {fileID: 219538627}
+  - component: {fileID: 219538628}
   m_Layer: 0
   m_Name: DivanSpawner
   m_TagString: Untagged
@@ -460,6 +502,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
   objects: []
   spawnPoints: []
+  interval: 20
+--- !u!114 &219538628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219538625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 4182539187314626394}
+  spawnPoints:
+  - {fileID: 1300087690}
+  - {fileID: 1623838944}
+  interval: 20
+--- !u!114 &261754342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 4182539187314626394}
+  - {fileID: 5935840659403082144}
+  spawnPoints:
+  - {fileID: 1900000041}
+  - {fileID: 1900000043}
+  - {fileID: 1900000045}
   interval: 20
 --- !u!1 &294116330
 GameObject:
@@ -638,6 +718,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 99391414}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &300514660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 822871367849829754}
+  spawnPoints:
+  - {fileID: 1900000068}
+  - {fileID: 1900000070}
+  - {fileID: 1900000072}
+  interval: 20
 --- !u!64 &306255714
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1182,6 +1281,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3906130615805142554, guid: 7f69d17cd97e617449718ad785d7f364, type: 3}
+--- !u!114 &435984584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 1676219470682634971}
+  spawnPoints:
+  - {fileID: 1900000032}
+  - {fileID: 1900000034}
+  - {fileID: 1900000036}
+  interval: 20
 --- !u!64 &436502183
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1336,6 +1454,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3482039447437384300, guid: 7f69d17cd97e617449718ad785d7f364, type: 3}
+--- !u!114 &525047922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 4922052016875495816}
+  - {fileID: 270682845793105018}
+  spawnPoints:
+  - {fileID: 1900000023}
+  - {fileID: 1900000025}
+  - {fileID: 1900000027}
+  interval: 20
 --- !u!64 &533781375
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2223,6 +2361,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3136927812220199878, guid: 7f69d17cd97e617449718ad785d7f364, type: 3}
+--- !u!114 &950923296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 6679108359509124207}
+  spawnPoints:
+  - {fileID: 1900000077}
+  - {fileID: 1900000079}
+  - {fileID: 1900000081}
+  interval: 20
 --- !u!64 &951062618
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2641,6 +2798,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8742261940417943362, guid: 7f69d17cd97e617449718ad785d7f364, type: 3}
+--- !u!114 &1219713441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 189139385705292010}
+  spawnPoints:
+  - {fileID: 1900000059}
+  - {fileID: 1900000061}
+  - {fileID: 1900000063}
+  interval: 20
 --- !u!64 &1232016058
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3181,6 +3357,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4829204628166266502, guid: 7f69d17cd97e617449718ad785d7f364, type: 3}
+--- !u!114 &1437303464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 7347562309812583286}
+  spawnPoints:
+  - {fileID: 1900000050}
+  - {fileID: 1900000052}
+  - {fileID: 1900000054}
+  interval: 20
 --- !u!64 &1464213487
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3313,6 +3508,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2235390787679321984, guid: 7f69d17cd97e617449718ad785d7f364, type: 3}
+--- !u!114 &1533465489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 2053821872137495838}
+  - {fileID: 4922052016875495816}
+  spawnPoints:
+  - {fileID: 1900000005}
+  - {fileID: 1900000007}
+  - {fileID: 1900000009}
+  interval: 20
 --- !u!64 &1546582142
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3344,14 +3559,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1556362310}
-  - component: {fileID: 1556362308}
-  - component: {fileID: 1556362307}
-  - component: {fileID: 1556362306}
-  - component: {fileID: 1556362305}
-  - component: {fileID: 1556362304}
-  - component: {fileID: 1556362303}
-  - component: {fileID: 1556362302}
-  - component: {fileID: 1556362311}
   m_Layer: 0
   m_Name: Spawner
   m_TagString: Untagged
@@ -3359,111 +3566,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1556362302
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1556362301}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49fc6df96e1f304fab0465a467a1dfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
-  objects: []
-  spawnPoints: []
-  interval: 20
---- !u!114 &1556362303
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1556362301}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49fc6df96e1f304fab0465a467a1dfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
-  objects: []
-  spawnPoints: []
-  interval: 20
---- !u!114 &1556362304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1556362301}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49fc6df96e1f304fab0465a467a1dfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
-  objects: []
-  spawnPoints: []
-  interval: 20
---- !u!114 &1556362305
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1556362301}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49fc6df96e1f304fab0465a467a1dfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
-  objects: []
-  spawnPoints: []
-  interval: 20
---- !u!114 &1556362306
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1556362301}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49fc6df96e1f304fab0465a467a1dfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
-  objects: []
-  spawnPoints: []
-  interval: 20
---- !u!114 &1556362307
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1556362301}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49fc6df96e1f304fab0465a467a1dfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
-  objects: []
-  spawnPoints: []
-  interval: 20
---- !u!114 &1556362308
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1556362301}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49fc6df96e1f304fab0465a467a1dfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
-  objects: []
-  spawnPoints: []
-  interval: 20
 --- !u!4 &1556362310
 Transform:
   m_ObjectHideFlags: 0
@@ -3480,24 +3582,6 @@ Transform:
   - {fileID: 2028994156}
   m_Father: {fileID: 219538626}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1556362311
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1556362301}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68fdf3c2ee231e64899cdda1b3889086, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
-  objects:
-  - {fileID: 7952024139813673313}
-  spawnPoints:
-  - {fileID: 1300087690}
-  - {fileID: 1623838944}
-  interval: 20
 --- !u!1 &1623838943
 GameObject:
   m_ObjectHideFlags: 0
@@ -4267,6 +4351,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000002}
   - component: {fileID: 1900000003}
+  - component: {fileID: 1533465489}
   m_Layer: 0
   m_Name: ChaiseSpawner (1)
   m_TagString: Untagged
@@ -4416,6 +4501,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000011}
   - component: {fileID: 1900000012}
+  - component: {fileID: 105156506}
   m_Layer: 0
   m_Name: ChaiseSpawner (2)
   m_TagString: Untagged
@@ -4565,6 +4651,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000020}
   - component: {fileID: 1900000021}
+  - component: {fileID: 525047922}
   m_Layer: 0
   m_Name: ChaiseSpawner (3)
   m_TagString: Untagged
@@ -4714,6 +4801,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000029}
   - component: {fileID: 1900000030}
+  - component: {fileID: 435984584}
   m_Layer: 0
   m_Name: DivanSpawner (1)
   m_TagString: Untagged
@@ -4863,6 +4951,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000038}
   - component: {fileID: 1900000039}
+  - component: {fileID: 261754342}
   m_Layer: 0
   m_Name: DivanSpawner (2)
   m_TagString: Untagged
@@ -5012,6 +5101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000047}
   - component: {fileID: 1900000048}
+  - component: {fileID: 1437303464}
   m_Layer: 0
   m_Name: BarilSpawner
   m_TagString: Untagged
@@ -5161,6 +5251,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000056}
   - component: {fileID: 1900000057}
+  - component: {fileID: 1219713441}
   m_Layer: 0
   m_Name: DechetSpawner (1)
   m_TagString: Untagged
@@ -5310,6 +5401,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000065}
   - component: {fileID: 1900000066}
+  - component: {fileID: 300514660}
   m_Layer: 0
   m_Name: DechetSpawner (2)
   m_TagString: Untagged
@@ -5459,6 +5551,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000074}
   - component: {fileID: 1900000075}
+  - component: {fileID: 950923296}
   m_Layer: 0
   m_Name: CoussinSpawner
   m_TagString: Untagged
@@ -5608,8 +5701,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000083}
   - component: {fileID: 1900000084}
+  - component: {fileID: 1900000089}
   m_Layer: 0
-  m_Name: PanierSpawner
+  m_Name: Tele
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5713,6 +5807,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1900000083}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900000089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f938e718baee1468ef95796daf7998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectRandomSpawn1
+  objects:
+  - {fileID: 8638386220285123329}
+  spawnPoints:
+  - {fileID: 1900000086}
+  - {fileID: 1900000088}
+  interval: 20
 --- !u!64 &1909664415
 MeshCollider:
   m_ObjectHideFlags: 0
