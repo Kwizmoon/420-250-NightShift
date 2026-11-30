@@ -12844,7 +12844,7 @@ PrefabInstance:
     - target: {fileID: 5242357040888786259, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
       propertyPath: audioRunning
       value: 
-      objectReference: {fileID: 8300000, guid: f2c03b7f5c6a21d469cab1a391f89c4e, type: 3}
+      objectReference: {fileID: 8300000, guid: 22f0ef6e9f19a504091c271a62295da5, type: 3}
     - target: {fileID: 5870777254824688694, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
       propertyPath: m_Resource
       value: 
