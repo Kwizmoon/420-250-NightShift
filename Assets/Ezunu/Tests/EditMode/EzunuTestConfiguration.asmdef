@@ -1,5 +1,5 @@
 {
-    "name": "EditMode",
+    "name": "Ezunu.Tests.EditMode",
     "rootNamespace": "",
     "references": [
         "UnityEngine.TestRunner",
