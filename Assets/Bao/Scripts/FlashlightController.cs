@@ -6,7 +6,7 @@ public class FlashLightController : MonoBehaviour
     [SerializeField] private AudioSource flashAudio;
     [SerializeField] private AudioClip flashClick;
 
-    private bool isOn = false;
+    public bool IsOn { get; private set; }
 
     void Start()
     {
@@ -27,8 +27,8 @@ public class FlashLightController : MonoBehaviour
         if (!Input.GetKeyDown(KeyCode.F)) return;
         if (flashlightLight == null) return;
 
-        isOn = !isOn;
-        flashlightLight.SetActive(isOn);
+        IsOn = !IsOn;
+        flashlightLight.SetActive(IsOn);
 
         if (flashAudio != null && flashClick != null)
             flashAudio.PlayOneShot(flashClick, 2.0f);

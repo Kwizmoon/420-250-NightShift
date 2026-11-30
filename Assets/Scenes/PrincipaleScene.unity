@@ -7326,7 +7326,7 @@ Transform:
   m_GameObject: {fileID: 493568665}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00581, y: -0, z: 0.00284}
+  m_LocalPosition: {x: 0.00617, y: 0, z: 0.00284}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8634,6 +8634,136 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1001 &780196412
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1179691980}
+    m_Modifications:
+    - target: {fileID: 3813408734452287866, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_text
+      value: Press F to turn on/off your flashlight
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813408734452287866, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_margin.z
+      value: -573.8374
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813408734452287866, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.5377358
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813408734452287866, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.42368475
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813408734452287866, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.18516374
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813408734452287866, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4287196207
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512457380652754727, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_Name
+      value: LightHintText
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512457380652754727, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+--- !u!224 &780196413 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+  m_PrefabInstance: {fileID: 780196412}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &780625064
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9000,6 +9130,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a293e65d44f3b854f8a029ed0f3fc116, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemEquip
+--- !u!114 &879887461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879887443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2409ea7661ab4c4e937eee5678ba061, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Scripts::FlashlightHint
+  lightHintUI: {fileID: 1086980067}
 --- !u!64 &890091347
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -9262,7 +9405,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 36.86, y: -1}
+  m_AnchoredPosition: {x: 81, y: -1}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &998675322
@@ -9655,6 +9798,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1138952950546245208, guid: 7f69d17cd97e617449718ad785d7f364, type: 3}
+--- !u!1 &1086980067 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5512457380652754727, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+  m_PrefabInstance: {fileID: 780196412}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &1091761144
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10362,6 +10510,7 @@ RectTransform:
   - {fileID: 2108088358}
   - {fileID: 255567857}
   - {fileID: 1891491243}
+  - {fileID: 780196413}
   - {fileID: 779354612}
   - {fileID: 424589426}
   m_Father: {fileID: 0}
@@ -11276,6 +11425,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1179691980}
     m_Modifications:
+    - target: {fileID: 3813408734452287866, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.36165005
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813408734452287866, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.569846
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813408734452287866, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.5943396
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813408734452287866, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4284256664
+      objectReference: {fileID: 0}
     - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -11338,7 +11503,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 17
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 5066972710030933392, guid: 4c76d74ee6e99af4d8cdd1e78b942d1d, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -12695,6 +12860,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 964856334288542986, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 879887451}
+    - targetCorrespondingSourceObject: {fileID: 964856334288542986, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 879887461}
   m_SourcePrefab: {fileID: 100100000, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
 --- !u!64 &1641617539
 MeshCollider:
@@ -14431,8 +14599,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28ce1c2c9f6f4ae4d82ddb30608ef7fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDescription
-  nomObjet: Marteau
-  description: Un vieux marteau couvert de rouille.
+  nomObjet: 
+  description: Un vieux marteau couvert de rouille et une lampe de poche...
   idTache: 1
   panneau: {fileID: 779354611}
   typewriter: {fileID: 779354614}
