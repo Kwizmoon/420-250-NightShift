@@ -6313,6 +6313,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 1525153702400803247, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
+      propertyPath: mouseSensitivity
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4487710848148552088, guid: 38e31b79e268dc0419e30588a62a2a5a, type: 3}
       propertyPath: m_IsKinematic
       value: 0
