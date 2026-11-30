@@ -43,6 +43,10 @@ public class GrannyEnemyController : MonoBehaviour
     [SerializeField] private float vitesseRotation = 6f;
     [SerializeField] private float delaiPerteJoueur = 3f;
 
+    private const string cri = "Scream_trig";
+    private const string attack = "Attack_trig";
+    private const string course = "Run_bool";
+    private const string marche = "Walk_bool";
     private Animator animator;
     private GrannyState etat = GrannyState.Attente;
     private bool estActive = false;
@@ -176,7 +180,7 @@ public class GrannyEnemyController : MonoBehaviour
 
         etat = GrannyState.Transformation;
         minuteurTransformation = dureeTransformation;
-        DeclencherAnimation("Scream_trig");
+        DeclencherAnimation(cri);
         JouerEffetsTransformation();
         surTransformation?.Invoke();
     }
@@ -254,7 +258,7 @@ public class GrannyEnemyController : MonoBehaviour
     private void Attaquer()
     {
         etat = GrannyState.Attaque;
-        DeclencherAnimation("Attack_trig");
+        DeclencherAnimation(attack);
         gameManager.GameOver();
     }
     private void ChangerEtat(GrannyState nouvelEtat)
@@ -263,8 +267,8 @@ public class GrannyEnemyController : MonoBehaviour
         tempsSansVoir = 0f;
 
         if (animator == null) return;
-        animator.SetBool("Run_bool", nouvelEtat == GrannyState.Poursuite);
-        animator.SetBool("Walk_bool", nouvelEtat == GrannyState.Retour);
+        animator.SetBool(course, nouvelEtat == GrannyState.Poursuite);
+        animator.SetBool(marche, nouvelEtat == GrannyState.Retour);
     }
 
     private void TournerVers(Vector3 cible, float vitesse)
