@@ -34,7 +34,7 @@ public class MainMenuLogic : MonoBehaviour
         mainMenu.GetComponent<Canvas>().enabled = false;
         buttonSound.Play();
 
-        SceneManager.LoadScene("MainScene");
+        SceneManager.LoadScene("PrincipaleScene");
 
     }
 

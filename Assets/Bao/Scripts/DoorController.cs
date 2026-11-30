@@ -113,7 +113,14 @@ public class DoorController : MonoBehaviour {
             playerInventory = other.GetComponentInParent<PlayerInventory>();
     }
 
-
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerInRange = false;
+            playerInventory = null;
+        }
+    }
 
 }
 
