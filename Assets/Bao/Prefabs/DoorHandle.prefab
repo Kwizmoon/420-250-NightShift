@@ -153,7 +153,10 @@ MonoBehaviour:
   doorAudio: {fileID: 0}
   doorOpen: {fileID: 0}
   doorClosed: {fileID: 0}
+  doorLocked: {fileID: 0}
   dustEffect: {fileID: 0}
+  startLocked: 0
+  requiredKeyId: Key
 --- !u!82 &216576680020898680
 AudioSource:
   m_ObjectHideFlags: 0
@@ -287,6 +290,7 @@ GameObject:
   - component: {fileID: 2936325625225387131}
   - component: {fileID: 7355446121273319118}
   - component: {fileID: 5664863687707631762}
+  - component: {fileID: 1766434843668884695}
   m_Layer: 0
   m_Name: DoorHandle
   m_TagString: Untagged
@@ -326,7 +330,10 @@ MonoBehaviour:
   doorAudio: {fileID: 0}
   doorOpen: {fileID: 8300000, guid: 25d3612f0fd0f9c47b879248bbfc643c, type: 3}
   doorClosed: {fileID: 8300000, guid: a88eb3eda7825b544bd6e0023bac012b, type: 3}
+  doorLocked: {fileID: 0}
   dustEffect: {fileID: 5084809165240994524}
+  startLocked: 0
+  requiredKeyId: Key
 --- !u!95 &3752563609306402404
 Animator:
   serializedVersion: 7
@@ -480,7 +487,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorPromptTrigger
   promptObject: {fileID: 0}
+  lockedPromptObject: {fileID: 0}
+  door: {fileID: 0}
   playerTag: Player
+--- !u!208 &1766434843668884695
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3666378080892464940}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.5, y: 1, z: 0.5}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: 0.3, y: 0, z: 0.3}
+  m_TimeToStationary: 0.1
 --- !u!1 &4196721668129163633
 GameObject:
   m_ObjectHideFlags: 0
