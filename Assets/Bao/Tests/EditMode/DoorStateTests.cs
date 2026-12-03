@@ -26,7 +26,7 @@ public class DoorStateTests
         bool changed = door.Toggle();
 
         // Assert
-        Assert.IsTrue(changed, "Toggle doit signaler un changement.");
+        Assert.True(changed, "Toggle doit signaler un changement.");
         Assert.IsTrue(door.IsOpen, "La porte doit être ouverte.");
     }
 
@@ -34,14 +34,13 @@ public class DoorStateTests
     public void TestToggleWhenDoorIsOpen()
     {
         // Arrange
+        // Ouvre la porte 1ere fois
         var door = new DoorState();
         door.Toggle();
 
-        // Act
+        // Act + Assert
         door.Toggle();
-
-        // Assert
-        Assert.IsFalse(door.IsOpen, "La porte doit être refermée.");
+        Assert.False(door.IsOpen, "La porte doit être refermée.");
     }
 
     [Test]
@@ -55,8 +54,8 @@ public class DoorStateTests
         bool changed = door.Toggle();
 
         // Assert
-        Assert.IsFalse(changed, "Une porte verrouillé ne change pas d'état.");
-        Assert.IsFalse(door.IsOpen, "Une porte verrouillée reste .");
+        Assert.False(changed, "Une porte verrouillé ne change pas d'état.");
+        Assert.IsFalse(door.IsOpen, "Une porte verrouillée reste fermé.");
     }
 
     [Test]

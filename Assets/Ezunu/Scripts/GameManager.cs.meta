@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: b0b0996ace00af54c9b50807628ab3d7
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - granny: {instanceID: 0}
+  - dialogue: {instanceID: 0}
+  - gameOverUI: {fileID: 5784141920891414528, guid: 1660c259c26370b4aaa807f3d54cd187, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -11,9 +11,9 @@ public class DoorState
 
     public bool Toggle()
     {
-        if (IsLocked)
+        if (IsLocked) // Si la porte est fermée
         {
-            return false;
+            return false; // Refuse de changer d'état
         }
 
         IsOpen = !IsOpen;
@@ -23,9 +23,9 @@ public class DoorState
     // Verrouiller qu'une porte fermée
     public bool Lock()
     {
-        if (IsOpen)
+        if (IsOpen) // Si la porte est ouverte
         {
-            return false;
+            return false; // Ne peut pas lock
         }
 
         IsLocked = true;

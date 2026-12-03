@@ -10,7 +10,7 @@ public class EditModeTests
     private const string ScenePath = "Assets/Bao/Scene/Scene.unity";
 
     // Pour les DoorHandle dans la hiérarchie
-
+    // Prend en paramètre un string qui va correspondre à string doorName
     [TestCase("DoorHandle")]
     [TestCase("DoorHandle (1)")]
     [TestCase("DoorHandle (2)")]
@@ -22,11 +22,11 @@ public class EditModeTests
     {
 
         // Arrange
-        SceneAsset sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
+        SceneAsset sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath); // vérifie que le fichier ded la scène existe
         Assert.IsNotNull(sceneAsset, $"Aucune scène trouvée à {ScenePath}");
-        EditorSceneManager.OpenScene(ScenePath);
+        EditorSceneManager.OpenScene(ScenePath); // charger la scène
 
-        GameObject door = GameObject.Find(doorName);
+        GameObject door = GameObject.Find(doorName); 
         Assert.IsNotNull(door, $"{doorName} n'a pas été trouvé dans la scène.");
 
         // Act : Animation

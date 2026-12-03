@@ -17,8 +17,6 @@ public class DoorController : MonoBehaviour {
     public AudioSource doorAudio;
     public AudioClip doorOpen;
     public AudioClip doorClosed;
-
-
     public AudioClip doorLocked;
 
 
@@ -32,7 +30,6 @@ public class DoorController : MonoBehaviour {
 
     public bool IsOpen => state.IsOpen;
     public bool IsLocked => state.IsLocked;
-
     public string RequiredKeyId => requiredKeyId;
    
 
@@ -51,6 +48,7 @@ public class DoorController : MonoBehaviour {
             state.Lock();
         }
 
+        // Obstacle actif quand la porte est fermée
         if (obstacle != null)
             obstacle.enabled = !state.IsOpen;
 
@@ -66,9 +64,12 @@ public class DoorController : MonoBehaviour {
 
     public void TryOpen()
     {
-        if (state.IsLocked)
+        if (state.IsLocked) // Si la porte est barré
         {
+            // si playerIventory existe et si il a "Key"
             bool hasKey = playerInventory != null && playerInventory.Inventory.Has(requiredKeyId);
+            
+            // Si il a pas la clé
             if (!hasKey)
             {
                 if (doorLocked != null)
@@ -80,6 +81,7 @@ public class DoorController : MonoBehaviour {
         Toggle();
     }
 
+    // L'animation de la porte
     public void Toggle()
     {
         if (!state.Toggle())
@@ -104,12 +106,13 @@ public class DoorController : MonoBehaviour {
         }
     }
 
-
+    // Détection du joueur avec la porte
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
             playerInRange = true;
 
+        // Récupère playerInventory
             playerInventory = other.GetComponentInParent<PlayerInventory>();
     }
 

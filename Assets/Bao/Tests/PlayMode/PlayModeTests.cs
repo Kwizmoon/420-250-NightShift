@@ -23,6 +23,7 @@ public class PlayModeTests
         yield return null;
     }
 
+    // Rotation locale de la porte autour du Y
     private float GetDoorAngle(GameObject door)
     {
         return Mathf.DeltaAngle(0f, door.transform.localEulerAngles.y);

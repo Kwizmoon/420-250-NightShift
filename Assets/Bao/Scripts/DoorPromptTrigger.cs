@@ -16,7 +16,7 @@ public class DoorPromptTrigger : MonoBehaviour
         if (door == null)
             door = GetComponentInParent<DoorController>();
 
-        HideAll();
+        HideAll(); // Cacher les 2 messages au démarrage
     }
 
     void Update()
@@ -71,6 +71,7 @@ public class DoorPromptTrigger : MonoBehaviour
 
     private static void SetActive(GameObject go, bool value)
     {
+        // Si le GameObject existe et que son état est différent
         if (go != null && go.activeSelf != value)
             go.SetActive(value);
     }

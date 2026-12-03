@@ -6421,7 +6421,7 @@ PrefabInstance:
     - target: {fileID: 6839234964235211437, guid: 48ce0cafad57d364cb841f81d4278bf1, type: 3}
       propertyPath: modeHumain
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 919132149155446097, guid: 6a2eb13799fd051478290125fe4116b1, type: 3}
     - target: {fileID: 6839234964235211437, guid: 48ce0cafad57d364cb841f81d4278bf1, type: 3}
       propertyPath: animatorHumain
       value: 
@@ -9473,6 +9473,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2936325625225387131, guid: f97c879d02ee30141bd92222c022694d, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3666378080892464940, guid: f97c879d02ee30141bd92222c022694d, type: 3}
       propertyPath: m_Name
       value: DoorHandle (1)
