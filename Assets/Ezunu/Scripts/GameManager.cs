@@ -12,6 +12,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject gameOverUI;
     [SerializeField] private float delaiGameOver = 1.5f;
 
+    [SerializeField] private GameObject restartButton;
+    [SerializeField] private GameObject menuButton;
+
     private int tachesCompletes = 0;
     public int TachesCompletes => tachesCompletes;
     public int NombreTaches => nombreTaches;
@@ -30,6 +33,8 @@ public class GameManager : MonoBehaviour
             return;
         }
         gameOverUI.SetActive(false);
+        if (restartButton != null) restartButton.SetActive(false);
+        if (menuButton != null) menuButton.SetActive(false);
     }
 
 
@@ -66,13 +71,25 @@ public class GameManager : MonoBehaviour
     private void AfficherGameOver()
     {
         gameOverUI.SetActive(true);
+        if (restartButton != null) restartButton.SetActive(true);
+        if (menuButton != null) menuButton.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
     public void RestartGame()
     {
+        CancelInvoke();
+        Time.timeScale = 1f;
         GameRules.IsGameOver = false;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void MainMenuGame()
+    {
+        CancelInvoke();
+        Time.timeScale = 1f;
+        GameRules.IsGameOver = false;
+        SceneManager.LoadScene("Menu");
     }
 }

@@ -69,6 +69,14 @@ public class GrannyEnemyController : MonoBehaviour
     [SerializeField] private GrannyDialogue grannyDialogue;
     [SerializeField] private int indexRepliqueDetection = 0;
 
+
+    [Header("Attaque")]
+    [SerializeField] private float dureeAnimationAttaque = 1.0f;
+    [SerializeField] private float distanceMaxAttaque = 2.0f;
+    [SerializeField] private AudioClip soundAttack;
+
+    private bool attaqueEnCours = false;
+
     private const string cri = "Scream_trig";
     private const string attack = "Attack_trig";
     private const string course = "Run_bool";
@@ -210,11 +218,62 @@ public class GrannyEnemyController : MonoBehaviour
 
     private void VerifierContact(Collider other)
     {
-        if (!estActive || etat == GrannyState.Transformation || etat == GrannyState.Attaque) return;
+        if (!estActive || etat == GrannyState.Transformation || etat == GrannyState.Attaque || attaqueEnCours)
+            return;
 
         if (other.CompareTag("Player"))
-            Attaquer();
+            StartCoroutine(SequenceAttaque());
     }
+
+    private IEnumerator SequenceAttaque()
+    {
+        attaqueEnCours = true;
+        ChangerEtat(GrannyState.Attaque);
+
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+
+        DeclencherAnimation(attack);
+
+        // Lance le son 1 seconde après le début de l'animation
+        Coroutine sonCoroutine = StartCoroutine(JouerSonAttaqueAvecDelai(1.3f));
+
+        // Attend 0,5 seconde avant la fin de l'animation (soit 0,5s si l'anim dure 1s)
+        float delaiAvantGameOver = Mathf.Max(0f, dureeAnimationAttaque - 0.5f);
+        yield return new WaitForSeconds(delaiAvantGameOver);
+
+        bool joueurToujoursProche = joueur != null &&
+            Vector3.Distance(transform.position, joueur.position) <= distanceMaxAttaque;
+
+        if (joueurToujoursProche && !GameRules.IsGameOver)
+        {
+            gameManager.GameOver();
+        }
+        else
+        {
+            if (sonCoroutine != null)
+                StopCoroutine(sonCoroutine);
+
+            attaqueEnCours = false;
+            if (agent != null && agent.enabled && agent.isOnNavMesh)
+            {
+                agent.isStopped = false;
+            }
+            ChangerEtat(GrannyState.Poursuite);
+        }
+    }
+
+    private IEnumerator JouerSonAttaqueAvecDelai(float delai)
+    {
+        yield return new WaitForSeconds(delai);
+
+        if (sourceSon != null && soundAttack != null)
+            sourceSon.PlayOneShot(soundAttack);
+    }
+
 
 
     public void Activer()
