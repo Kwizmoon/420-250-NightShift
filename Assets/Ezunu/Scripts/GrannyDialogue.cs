@@ -76,6 +76,7 @@ public class GrannyDialogue : MonoBehaviour
         repliqueCourante = repliques[index];
         textDialogue.text = repliqueCourante.texte;
         textDialogue.color = repliqueCourante.couleur;
+        textDialogue.ForceMeshUpdate();
         textDialogue.maxVisibleCharacters = 0;
 
         lettresAffichees = 0f;
@@ -94,5 +95,13 @@ public class GrannyDialogue : MonoBehaviour
     {
         if (sourceSon != null && sonFrappe != null)
             sourceSon.PlayOneShot(sonFrappe);
+    }
+
+    public void AfficherRepliqueAleatoire()
+    {
+        if (repliques == null || repliques.Length == 0) return;
+
+        int indexAleatoire = Random.Range(0, repliques.Length);
+        AfficherReplique(indexAleatoire);
     }
 }
