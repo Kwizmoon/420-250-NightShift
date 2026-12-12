@@ -2,7 +2,8 @@
     "name": "Scripts_Mohamed",
     "rootNamespace": "",
     "references": [
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:07ce3b23f91ab8b49b54b63012cba115"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
