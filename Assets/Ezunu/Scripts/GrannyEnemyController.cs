@@ -46,6 +46,7 @@ public class GrannyEnemyController : MonoBehaviour
     [SerializeField] private float angleVisionMonstre = 140f;
     [SerializeField] private float vitesseCourseMonstre = 5f;
     [SerializeField] private float rayonLaisseMonstre = 12f;
+    [SerializeField] private AudioClip crawl;
 
     [Header("Commun")]
     [SerializeField] private float hauteurYeux = 1.6f;
@@ -61,6 +62,7 @@ public class GrannyEnemyController : MonoBehaviour
     [SerializeField] private float vitessePatrouille = 2.2f;
     [SerializeField] private float patrolWaitTime = 5f;
     [SerializeField] private EcranRouge ecranRouge;
+    [SerializeField] private AudioClip marcher;
     private int currentPatrolIndex;
     private bool isWaiting;
     private float minuteurCentre = 0f;
@@ -76,6 +78,10 @@ public class GrannyEnemyController : MonoBehaviour
     [SerializeField] private float dureeAnimationAttaque = 1.0f;
     [SerializeField] private float distanceMaxAttaque = 2.0f;
     [SerializeField] private AudioClip soundAttack;
+
+    [Header("Volumes de déplacement")]
+    [SerializeField, Range(0f, 5f)] private float volumeMarcher = 1f;
+    [SerializeField, Range(0f, 5f)] private float volumeCrawl = 4f;
 
     private bool attaqueEnCours = false;
 
@@ -206,6 +212,7 @@ public class GrannyEnemyController : MonoBehaviour
         }
 
         UpdateAnimations();
+        UpdateMovementSound();
     }
 
 
@@ -616,6 +623,67 @@ public class GrannyEnemyController : MonoBehaviour
             criPoursuite = true;
             DeclencherAnimation(cri);
             JouerEffetsTransformation();
+        }
+    }
+
+    private void UpdateMovementSound()
+    {
+        if (sourceSon == null)
+        {
+            return;
+        }
+
+        bool agentEnMouvement = agent != null && agent.enabled && agent.isOnNavMesh &&
+                               !agent.isStopped && agent.velocity.sqrMagnitude > 0.05f;
+
+        // Fallback if moving without an active NavMeshAgent
+        bool sansAgentEnDeplacement = (agent == null || !agent.enabled || !agent.isOnNavMesh) &&
+                                       (etat == GrannyState.Poursuite || etat == GrannyState.Patrouille || etat == GrannyState.Retour);
+
+        bool estEnDeplacement = agentEnMouvement || sansAgentEnDeplacement;
+
+        if (!estEnDeplacement)
+        {
+            if (sourceSon.loop && sourceSon.isPlaying)
+            {
+                sourceSon.Stop();
+            }
+            sourceSon.loop = false;
+            return;
+        }
+
+        if (etat == GrannyState.Poursuite)
+        {
+            SetLoopingClip(crawl, volumeCrawl);
+        }
+        else if (etat == GrannyState.Patrouille)
+        {
+            SetLoopingClip(marcher, volumeMarcher);
+        }
+        else if (etat == GrannyState.Retour)
+        {
+            SetLoopingClip(marcher, volumeMarcher);
+        }
+    }
+
+    private void SetLoopingClip(AudioClip targetClip, float targetVolume)
+    {
+        if (targetClip == null)
+        {
+            return;
+        }
+
+        sourceSon.loop = true;
+        sourceSon.volume = targetVolume;
+
+        if (sourceSon.clip != targetClip)
+        {
+            sourceSon.clip = targetClip;
+            sourceSon.Play();
+        }
+        else if (!sourceSon.isPlaying)
+        {
+            sourceSon.Play();
         }
     }
 }
